@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Recruiter — Candidate Ranking Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:         #0D1B2A;
+  --bg2:        #111F30;
+  --card:       #1A2F45;
+  --card2:      #1E3A55;
+  --border:     #263D58;
+  --border2:    #2E4D6E;
+  --cyan:       #00D4FF;
+  --cyan-dim:   rgba(0,212,255,0.12);
+  --cyan-mid:   rgba(0,212,255,0.25);
+  --green:      #00C896;
+  --green-dim:  rgba(0,200,150,0.12);
+  --amber:      #F5A623;
+  --red:        #FF5C5C;
+  --red-dim:    rgba(255,92,92,0.12);
+  --text:       #EAF0FA;
+  --text2:      #8BA3BC;
+  --text3:      #4E6A84;
+  --mono:       'DM Mono', monospace;
+  --sans:       'Inter', sans-serif;
+  --radius:     10px;
+  --radius-sm:  6px;
+  --shadow:     0 4px 24px rgba(0,0,0,0.4);
+  --transition: 220ms cubic-bezier(0.4,0,0.2,1);
+}
+html, body { height: 100%; font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 14px; }
+button { cursor: pointer; border: none; background: none; font-family: var(--sans); }
+input, textarea, select { font-family: var(--sans); }
+a { color: var(--cyan); text-decoration: none; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 10px; }
+
+/* ── Layout Shell ─────────────────────────────────────────────────────────── */
+.shell { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: 52px 1fr; height: 100vh; overflow: hidden; }
+.topbar { grid-column: 1/-1; display: flex; align-items: center; padding: 0 20px; background: var(--bg2); border-bottom: 1px solid var(--border); gap: 12px; z-index: 10; }
+.sidebar { background: var(--bg2); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
+.main { overflow-y: auto; display: flex; flex-direction: column; }
+
+/* ── Topbar ───────────────────────────────────────────────────────────────── */
+.logo { display: flex; align-items: center; gap: 9px; }
+.logo-mark { width: 28px; height: 28px; background: var(--cyan); border-radius: 7px; display: grid; place-items: center; flex-shrink: 0; }
+.logo-mark svg { width: 16px; height: 16px; fill: var(--bg); }
+.logo-text { font-weight: 700; font-size: 15px; letter-spacing: -0.3px; }
+.logo-text span { color: var(--cyan); }
+.topbar-divider { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; font-family: var(--mono); }
+.pill.idle    { background: var(--card); color: var(--text2); }
+.pill.running { background: var(--cyan-dim); color: var(--cyan); }
+.pill.done    { background: var(--green-dim); color: var(--green); }
+.pill.error   { background: var(--red-dim); color: var(--red); }
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill.running .dot { animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.api-status { font-size: 11px; font-family: var(--mono); color: var(--text3); }
+.api-status.ok { color: var(--green); }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; transition: var(--transition); white-space: nowrap; }
+.btn-primary { background: var(--cyan); color: var(--bg); }
+.btn-primary:hover { background: #00bfe8; transform: translateY(-1px); }
+.btn-primary:active { transform: none; }
+.btn-primary:disabled { opacity: 0.45; pointer-events: none; }
+.btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--border2); color: var(--text); background: var(--card); }
+.btn-danger { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,92,92,0.2); }
+.btn-danger:hover { background: rgba(255,92,92,0.22); }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+
+/* ── Sidebar ──────────────────────────────────────────────────────────────── */
+.nav-section { padding: 16px 12px 6px; font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text3); }
+.nav-item { display: flex; align-items: center; gap: 9px; padding: 9px 14px; margin: 1px 6px; border-radius: var(--radius-sm); color: var(--text2); font-size: 13px; font-weight: 500; cursor: pointer; transition: var(--transition); }
+.nav-item:hover { background: var(--card); color: var(--text); }
+.nav-item.active { background: var(--cyan-dim); color: var(--cyan); }
+.nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+.nav-item .badge { margin-left: auto; background: var(--card2); color: var(--text2); font-family: var(--mono); font-size: 10px; padding: 1px 6px; border-radius: 10px; min-width: 22px; text-align: center; }
+.nav-item.active .badge { background: var(--cyan-mid); color: var(--cyan); }
+.sidebar-stats { margin: auto 0 0; padding: 14px; border-top: 1px solid var(--border); }
+.stat-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: 12px; }
+.stat-row .label { color: var(--text3); }
+.stat-row .value { font-family: var(--mono); font-weight: 500; color: var(--text); }
+.stat-row .value.green { color: var(--green); }
+
+/* ── Content Panels ───────────────────────────────────────────────────────── */
+.panel { display: none; flex-direction: column; height: 100%; }
+.panel.active { display: flex; }
+.panel-header { padding: 20px 24px 0; flex-shrink: 0; }
+.panel-title { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
+.panel-sub { font-size: 13px; color: var(--text2); margin-top: 3px; }
+.panel-toolbar { display: flex; align-items: center; gap: 8px; padding: 14px 24px; flex-shrink: 0; flex-wrap: wrap; }
+.search-wrap { position: relative; flex: 1; min-width: 200px; max-width: 380px; }
+.search-wrap input { width: 100%; padding: 8px 12px 8px 34px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 13px; transition: var(--transition); }
+.search-wrap input:focus { outline: none; border-color: var(--cyan); background: var(--card2); }
+.search-wrap .ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text3); pointer-events: none; }
+.filter-select { padding: 7px 10px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 13px; cursor: pointer; }
+.filter-select:focus { outline: none; border-color: var(--cyan); }
+
+/* ── Candidates Table ─────────────────────────────────────────────────────── */
+.table-wrap { flex: 1; overflow-y: auto; padding: 0 24px 24px; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; padding: 10px 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text3); border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 2; }
+.table td { padding: 11px 12px; border-bottom: 1px solid rgba(38,61,88,0.5); vertical-align: middle; }
+.table tr { transition: var(--transition); }
+.table tbody tr:hover { background: var(--card); }
+.table tbody tr:hover td { border-color: transparent; }
+.cand-name { font-weight: 600; font-size: 13px; }
+.cand-title { font-size: 12px; color: var(--text2); margin-top: 1px; }
+.skill-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 500; background: var(--card2); color: var(--text2); font-family: var(--mono); }
+.chip.cyan { background: var(--cyan-dim); color: var(--cyan); }
+.badge-otw { padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.badge-otw.yes { background: var(--green-dim); color: var(--green); }
+.badge-otw.no  { background: var(--card); color: var(--text3); }
+.mono-sm { font-family: var(--mono); font-size: 12px; color: var(--text2); }
+.action-btn { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; transition: var(--transition); color: var(--text3); background: transparent; }
+.action-btn:hover { background: var(--card2); color: var(--text); }
+.action-btn.del:hover { background: var(--red-dim); color: var(--red); }
+.empty-state { text-align: center; padding: 64px 24px; color: var(--text3); }
+.empty-state h3 { font-size: 16px; color: var(--text2); margin-bottom: 8px; }
+.empty-icon { font-size: 40px; margin-bottom: 16px; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 16px 24px; flex-shrink: 0; }
+.page-btn { width: 32px; height: 32px; border-radius: var(--radius-sm); display: grid; place-items: center; font-size: 13px; color: var(--text2); background: var(--card); transition: var(--transition); }
+.page-btn:hover { background: var(--card2); color: var(--text); }
+.page-btn.active { background: var(--cyan); color: var(--bg); font-weight: 600; }
+.page-btn:disabled { opacity: 0.3; pointer-events: none; }
+
+/* ── Add Candidate Modal ──────────────────────────────────────────────────── */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 100; display: none; place-items: center; }
+.modal-overlay.open { display: grid; }
+.modal { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); width: min(720px, 95vw); max-height: 90vh; display: flex; flex-direction: column; box-shadow: var(--shadow); animation: modal-in 220ms ease; }
+@keyframes modal-in { from { opacity: 0; transform: scale(0.96) translateY(10px); } }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.modal-head h2 { font-size: 16px; font-weight: 700; }
+.modal-close { width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; color: var(--text2); transition: var(--transition); }
+.modal-close:hover { background: var(--card); color: var(--text); }
+.modal-body { overflow-y: auto; padding: 22px; flex: 1; }
+.modal-foot { padding: 14px 22px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end; flex-shrink: 0; }
+
+/* ── Form ─────────────────────────────────────────────────────────────────── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full { grid-column: 1/-1; }
+.form-label { font-size: 12px; font-weight: 600; color: var(--text2); }
+.form-label span { color: var(--red); margin-left: 2px; }
+.form-input { padding: 8px 11px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 13px; transition: var(--transition); }
+.form-input:focus { outline: none; border-color: var(--cyan); background: var(--card2); }
+.form-input::placeholder { color: var(--text3); }
+.form-input.error { border-color: var(--red); }
+textarea.form-input { resize: vertical; min-height: 70px; line-height: 1.5; }
+.form-hint { font-size: 11px; color: var(--text3); }
+.form-section { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text3); margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.form-row { display: flex; gap: 10px; align-items: flex-end; }
+.toggle-wrap { display: flex; align-items: center; gap: 9px; padding: 8px 11px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.toggle { width: 36px; height: 20px; border-radius: 20px; background: var(--border2); position: relative; cursor: pointer; transition: var(--transition); flex-shrink: 0; }
+.toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+.toggle-thumb { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--text3); transition: var(--transition); }
+.toggle input:checked ~ .toggle-thumb { background: var(--cyan); left: 19px; }
+.toggle input:checked + .toggle { background: var(--cyan-mid); }
+
+/* ── Pipeline Panel ───────────────────────────────────────────────────────── */
+.pipeline-layout { display: grid; grid-template-columns: 1fr 320px; gap: 20px; padding: 0 24px 24px; flex: 1; overflow: hidden; }
+.pipeline-left { overflow-y: auto; }
+.pipeline-right { overflow-y: auto; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.card + .card { margin-top: 14px; }
+.card-title { font-size: 13px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+.card-title svg { width: 15px; height: 15px; color: var(--cyan); }
+.jd-textarea { width: 100%; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 13px; line-height: 1.6; resize: vertical; min-height: 200px; transition: var(--transition); }
+.jd-textarea:focus { outline: none; border-color: var(--cyan); }
+.weight-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.weight-row label { font-size: 12px; font-family: var(--mono); color: var(--text2); width: 110px; flex-shrink: 0; }
+.weight-slider { flex: 1; accent-color: var(--cyan); cursor: pointer; }
+.weight-val { font-family: var(--mono); font-size: 12px; color: var(--cyan); width: 36px; text-align: right; }
+.stage-list { display: flex; flex-direction: column; gap: 0; }
+.stage-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(38,61,88,0.4); }
+.stage-item:last-child { border-bottom: none; }
+.stage-num { width: 24px; height: 24px; border-radius: 50%; background: var(--card2); border: 1px solid var(--border); display: grid; place-items: center; font-size: 10px; font-family: var(--mono); color: var(--text2); flex-shrink: 0; margin-top: 1px; }
+.stage-num.done { background: var(--green-dim); border-color: rgba(0,200,150,0.3); color: var(--green); }
+.stage-num.active { background: var(--cyan-dim); border-color: var(--cyan); color: var(--cyan); animation: pulse 1s infinite; }
+.stage-info h4 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.stage-info p { font-size: 12px; color: var(--text2); }
+.run-btn-wrap { margin-top: 18px; }
+.run-btn { width: 100%; padding: 13px; background: var(--cyan); color: var(--bg); font-weight: 700; font-size: 14px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); }
+.run-btn:hover { background: #00bfe8; transform: translateY(-1px); }
+.run-btn:disabled { opacity: 0.4; pointer-events: none; transform: none; }
+.run-btn.running { background: var(--card2); color: var(--text2); border: 1px solid var(--border); cursor: not-allowed; }
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt-toggle { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12px; color: var(--text2); }
+.opt-toggle label { cursor: pointer; }
+.mini-stat { text-align: center; padding: 12px; background: var(--bg); border-radius: var(--radius-sm); }
+.mini-stat .n { font-size: 24px; font-weight: 700; font-family: var(--mono); color: var(--cyan); line-height: 1; }
+.mini-stat .l { font-size: 11px; color: var(--text3); margin-top: 4px; }
+.mini-stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.log-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; font-family: var(--mono); font-size: 11px; color: var(--text2); max-height: 160px; overflow-y: auto; line-height: 1.7; }
+.log-box .log-line { display: flex; gap: 8px; }
+.log-box .ts { color: var(--text3); }
+.log-box .info { color: var(--cyan); }
+.log-box .ok   { color: var(--green); }
+.log-box .err  { color: var(--red); }
+
+/* ── Results Panel ────────────────────────────────────────────────────────── */
+.results-grid { display: grid; grid-template-columns: 1fr 360px; flex: 1; overflow: hidden; }
+.results-list-col { overflow-y: auto; padding: 0 0 24px; }
+.results-detail-col { border-left: 1px solid var(--border); overflow-y: auto; padding: 20px; background: var(--bg2); }
+.result-card { display: flex; align-items: flex-start; gap: 14px; padding: 14px 24px; border-bottom: 1px solid rgba(38,61,88,0.4); cursor: pointer; transition: var(--transition); }
+.result-card:hover { background: var(--card); }
+.result-card.selected { background: var(--cyan-dim); border-left: 3px solid var(--cyan); padding-left: 21px; }
+.rank-badge { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 13px; flex-shrink: 0; background: var(--card2); color: var(--text2); }
+.rank-badge.gold   { background: rgba(245,166,35,0.15); color: var(--amber); }
+.rank-badge.silver { background: rgba(180,200,220,0.1); color: #B0C4DE; }
+.rank-badge.bronze { background: rgba(200,130,80,0.12); color: #CD8B5A; }
+.result-info { flex: 1; min-width: 0; }
+.result-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.result-title { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.score-bar-wrap { margin-top: 7px; display: flex; align-items: center; gap: 8px; }
+.score-bar { flex: 1; height: 4px; background: var(--border); border-radius: 10px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--cyan), var(--green)); transform-origin: left; animation: bar-in 600ms cubic-bezier(0.4,0,0.2,1) both; }
+@keyframes bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.score-num { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--cyan); width: 38px; text-align: right; flex-shrink: 0; }
+.fraud-icon { color: var(--red); font-size: 13px; }
+
+/* ── Result Detail ────────────────────────────────────────────────────────── */
+.detail-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--text3); text-align: center; gap: 10px; }
+.detail-empty svg { width: 40px; height: 40px; opacity: 0.3; }
+.detail-name { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 2px; }
+.detail-meta { font-size: 12px; color: var(--text2); margin-bottom: 14px; }
+.detail-rank { font-family: var(--mono); font-size: 11px; color: var(--cyan); margin-bottom: 14px; }
+.dim-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.dim-label { font-size: 11px; font-family: var(--mono); color: var(--text3); width: 100px; flex-shrink: 0; }
+.dim-bar { flex: 1; height: 6px; background: var(--border); border-radius: 10px; overflow: hidden; }
+.dim-fill { height: 100%; border-radius: 10px; transition: width 600ms cubic-bezier(0.4,0,0.2,1); }
+.dim-val { font-family: var(--mono); font-size: 11px; color: var(--text2); width: 34px; text-align: right; flex-shrink: 0; }
+.reasoning-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; font-size: 12px; line-height: 1.6; color: var(--text2); margin-top: 12px; max-height: 200px; overflow-y: auto; }
+.fraud-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.flag-chip { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; font-family: var(--mono); }
+.flag-chip.ok  { background: var(--green-dim); color: var(--green); }
+.flag-chip.bad { background: var(--red-dim); color: var(--red); }
+
+/* ── Toast ────────────────────────────────────────────────────────────────── */
+.toast-area { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 200; }
+.toast { padding: 11px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; max-width: 320px; box-shadow: var(--shadow); animation: toast-in 250ms ease; display: flex; align-items: center; gap: 8px; }
+@keyframes toast-in { from { opacity: 0; transform: translateX(30px); } }
+.toast.success { background: var(--green-dim); border: 1px solid rgba(0,200,150,0.3); color: var(--green); }
+.toast.error   { background: var(--red-dim);   border: 1px solid rgba(255,92,92,0.3); color: var(--red); }
+.toast.info    { background: var(--cyan-dim);   border: 1px solid rgba(0,212,255,0.2); color: var(--cyan); }
+
+/* ── Bulk Upload ──────────────────────────────────────────────────────────── */
+.drop-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 32px; text-align: center; color: var(--text3); cursor: pointer; transition: var(--transition); }
+.drop-zone:hover, .drop-zone.drag { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); }
+.drop-zone h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.tab-bar { display: flex; gap: 2px; padding: 0 22px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.tab { padding: 10px 16px; font-size: 13px; font-weight: 500; color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent; transition: var(--transition); margin-bottom: -1px; }
+.tab:hover { color: var(--text2); }
+.tab.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .results-grid { grid-template-columns: 1fr; }
+  .results-detail-col { display: none; }
+  .pipeline-layout { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ── Topbar ─────────────────────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 16 16"><path d="M8 1L2 4v4c0 3.3 2.5 6.4 6 7.2 3.5-.8 6-3.9 6-7.2V4L8 1z"/></svg>
+      </div>
+      <span class="logo-text">AI <span>Recruiter</span></span>
+    </div>
+    <div class="topbar-divider"></div>
+    <div id="pipeline-pill" class="pill idle">
+      <span class="dot"></span>
+      <span id="pipeline-status-text">Idle</span>
+    </div>
+    <div class="topbar-right">
+      <span class="api-status" id="api-indicator">● API</span>
+      <button class="btn btn-ghost btn-sm" onclick="openModal('bulk')">⬆ Bulk Upload</button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('add')">+ Add Candidate</button>
+    </div>
+  </header>
+
+  <!-- ── Sidebar ────────────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="nav-section">Workspace</div>
+    <div class="nav-item active" onclick="showPanel('candidates')" id="nav-candidates">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M16 3.13a4 4 0 010 7.75"/><path d="M21 21v-2a4 4 0 00-3-3.87"/></svg>
+      Candidates
+      <span class="badge" id="cand-count-badge">0</span>
+    </div>
+    <div class="nav-item" onclick="showPanel('pipeline')" id="nav-pipeline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+      Run Pipeline
+    </div>
+    <div class="nav-item" onclick="showPanel('results')" id="nav-results">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Results
+      <span class="badge" id="results-count-badge">0</span>
+    </div>
+
+    <div class="sidebar-stats">
+      <div class="stat-row"><span class="label">Total Candidates</span><span class="value" id="sb-total">0</span></div>
+      <div class="stat-row"><span class="label">Open to Work</span><span class="value green" id="sb-otw">0</span></div>
+      <div class="stat-row"><span class="label">Last Run</span><span class="value" id="sb-last-run" style="font-size:11px">—</span></div>
+      <div class="stat-row"><span class="label">Run Time</span><span class="value" id="sb-duration">—</span></div>
+    </div>
+  </aside>
+
+  <!-- ── Main ───────────────────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- Panel: Candidates                                                   -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <div class="panel active" id="panel-candidates">
+      <div class="panel-header">
+        <div class="panel-title">Candidate Pool</div>
+        <div class="panel-sub">Manage, search, and filter all candidates before running the pipeline.</div>
+      </div>
+      <div class="panel-toolbar">
+        <div class="search-wrap">
+          <span class="ico">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="text" id="cand-search" placeholder="Search by name, skill, or title…" oninput="debouncedSearch()" />
+        </div>
+        <select class="filter-select" id="filter-otw" onchange="loadCandidates()">
+          <option value="">All Availability</option>
+          <option value="true">Open to Work</option>
+          <option value="false">Not Available</option>
+        </select>
+        <select class="filter-select" id="filter-exp" onchange="loadCandidates()">
+          <option value="">Any Experience</option>
+          <option value="0-3">0–3 years</option>
+          <option value="3-7">3–7 years</option>
+          <option value="7-15">7–15 years</option>
+          <option value="15-99">15+ years</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" onclick="loadCandidates()" title="Refresh">↻ Refresh</button>
+      </div>
+      <div class="table-wrap" id="cand-table-wrap">
+        <div class="empty-state">
+          <div class="empty-icon">👤</div>
+          <h3>No candidates yet</h3>
+          <p>Add candidates manually or use Bulk Upload to get started.</p>
+        </div>
+      </div>
+      <div class="pagination" id="cand-pagination"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- Panel: Pipeline                                                     -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <div class="panel" id="panel-pipeline">
+      <div class="panel-header">
+        <div class="panel-title">Run Pipeline</div>
+        <div class="panel-sub">Configure scoring weights, set the job description, and trigger ranking.</div>
+      </div>
+      <div class="pipeline-layout" style="margin-top:16px;">
+
+        <div class="pipeline-left">
+          <!-- JD Card -->
+          <div class="card">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Job Description
+            </div>
+            <textarea class="jd-textarea" id="jd-input" placeholder="Paste your full job description here…&#10;&#10;Example: We are looking for a Senior ML Engineer to join our AI team. The ideal candidate has 5+ years of experience with Python, TensorFlow or PyTorch, and distributed training systems…"></textarea>
+            <div style="margin-top:10px;display:flex;gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="saveJD()">Save JD</button>
+              <button class="btn btn-ghost btn-sm" onclick="loadJD()">↻ Load Saved</button>
+              <span id="jd-status" style="font-size:11px;color:var(--text3);align-self:center;margin-left:auto;"></span>
+            </div>
+          </div>
+
+          <!-- Weights Card -->
+          <div class="card">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Scoring Weights
+              <span id="weights-sum" style="margin-left:auto;font-size:11px;font-family:var(--mono);color:var(--text3);">sum = 1.00</span>
+            </div>
+            <div id="weights-panel"></div>
+          </div>
+
+          <!-- Options Card -->
+          <div class="card">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 19.07a10 10 0 010-14.14"/></svg>
+              Pipeline Options
+            </div>
+            <div class="options-grid">
+              <div class="opt-toggle"><label for="opt-rerank">Skip ELO Reranking</label><input type="checkbox" id="opt-rerank" /></div>
+              <div class="opt-toggle"><label for="opt-fraud">Skip Fraud Detection</label><input type="checkbox" id="opt-fraud" /></div>
+              <div class="opt-toggle"><label for="opt-async">Async Mode</label><input type="checkbox" id="opt-async" checked /></div>
+              <div class="opt-toggle"><label for="opt-debug">Debug Logging</label><input type="checkbox" id="opt-debug" /></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:12px;">
+              <div class="form-group" style="flex:1">
+                <label class="form-label">Top-K Results</label>
+                <input type="number" class="form-input" id="opt-topk" value="100" min="1" max="1000" />
+              </div>
+              <div class="form-group" style="flex:1">
+                <label class="form-label">Rerank Pool Size</label>
+                <input type="number" class="form-input" id="opt-rerankk" value="500" min="10" max="5000" />
+              </div>
+            </div>
+          </div>
+
+          <div class="run-btn-wrap">
+            <button class="run-btn" id="run-btn" onclick="triggerPipeline()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <span id="run-btn-text">Run Ranking Pipeline</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pipeline-right">
+          <!-- Live Stats -->
+          <div class="card">
+            <div class="card-title">Pool Overview</div>
+            <div class="mini-stats-row">
+              <div class="mini-stat"><div class="n" id="ps-total">0</div><div class="l">Candidates</div></div>
+              <div class="mini-stat"><div class="n" id="ps-otw">0</div><div class="l">Open to Work</div></div>
+              <div class="mini-stat"><div class="n" id="ps-ranked">0</div><div class="l">Last Ranked</div></div>
+            </div>
+          </div>
+
+          <!-- Pipeline Stages -->
+          <div class="card" style="margin-top:14px;">
+            <div class="card-title">Stage Progress</div>
+            <div class="stage-list" id="stage-list"></div>
+          </div>
+
+          <!-- Log -->
+          <div class="card" style="margin-top:14px;">
+            <div class="card-title">Activity Log</div>
+            <div class="log-box" id="log-box">
+              <div class="log-line"><span class="ts">--:--:--</span><span class="info">Ready. Configure JD and weights, then hit Run.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- Panel: Results                                                      -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <div class="panel" id="panel-results">
+      <div class="panel-header" style="padding-bottom:14px;">
+        <div class="panel-title">Ranked Results</div>
+        <div class="panel-sub">Top candidates ranked by composite score. Click a row to see the full breakdown.</div>
+      </div>
+      <div class="panel-toolbar" style="padding-top:0;">
+        <div class="search-wrap">
+          <span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <input type="text" id="result-search" placeholder="Filter results by name…" oninput="filterResults()" />
+        </div>
+        <select class="filter-select" id="result-min-score" onchange="filterResults()">
+          <option value="0">Any Score</option>
+          <option value="0.7">Score ≥ 0.70</option>
+          <option value="0.8">Score ≥ 0.80</option>
+          <option value="0.9">Score ≥ 0.90</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" onclick="loadResults()">↻ Refresh</button>
+        <button class="btn btn-danger btn-sm" onclick="clearResults()">🗑 Clear</button>
+        <button class="btn btn-primary btn-sm" onclick="exportResults()">⬇ Export JSON</button>
+      </div>
+      <div class="results-grid">
+        <div class="results-list-col" id="results-list">
+          <div class="empty-state">
+            <div class="empty-icon">📊</div>
+            <h3>No results yet</h3>
+            <p>Run the pipeline from the <strong>Run Pipeline</strong> tab to see ranked candidates here.</p>
+          </div>
+        </div>
+        <div class="results-detail-col" id="results-detail">
+          <div class="detail-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>Select a candidate to see their full score breakdown and reasoning.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── Add Candidate Modal ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-add">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Add Candidate</h2>
+      <button class="modal-close" onclick="closeModal('add')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-section">Identity</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Full Name <span>*</span></label>
+          <input type="text" class="form-input" id="f-name" placeholder="Priya Sharma" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Candidate ID</label>
+          <input type="text" class="form-input" id="f-id" placeholder="Auto-generated if blank" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Current Title</label>
+          <input type="text" class="form-input" id="f-title" placeholder="Senior ML Engineer" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Headline</label>
+          <input type="text" class="form-input" id="f-headline" placeholder="ML Engineer @ Acme · 6 yrs exp" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Location</label>
+          <input type="text" class="form-input" id="f-location" placeholder="Bengaluru, India" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="f-email" placeholder="priya@example.com" />
+        </div>
+      </div>
+
+      <div class="form-section">Skills & Experience</div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label">Skills <span class="form-hint">(comma-separated)</span></label>
+          <input type="text" class="form-input" id="f-skills" placeholder="Python, TensorFlow, MLOps, Docker, Kubernetes" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Total Experience (years)</label>
+          <input type="number" class="form-input" id="f-exp" placeholder="6" min="0" max="50" step="0.5" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Expected Salary (USD/yr)</label>
+          <input type="number" class="form-input" id="f-salary" placeholder="120000" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notice Period (days)</label>
+          <input type="number" class="form-input" id="f-notice" placeholder="30" min="0" max="365" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Endorsement Count</label>
+          <input type="number" class="form-input" id="f-endorse" placeholder="42" min="0" />
+        </div>
+      </div>
+
+      <div class="form-section">Recruitability & Signals</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Profile Views (90d)</label>
+          <input type="number" class="form-input" id="f-views" placeholder="250" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Search Appearances (90d)</label>
+          <input type="number" class="form-input" id="f-searches" placeholder="80" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Recruiter Saves</label>
+          <input type="number" class="form-input" id="f-saves" placeholder="12" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Response Rate (0–1)</label>
+          <input type="number" class="form-input" id="f-response" placeholder="0.8" min="0" max="1" step="0.05" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">GitHub Score (0–1)</label>
+          <input type="number" class="form-input" id="f-github" placeholder="0.75" min="0" max="1" step="0.05" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Active (days ago)</label>
+          <input type="number" class="form-input" id="f-active" placeholder="5" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Connections</label>
+          <input type="number" class="form-input" id="f-conn" placeholder="500" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Posts (last 90d)</label>
+          <input type="number" class="form-input" id="f-posts" placeholder="4" min="0" />
+        </div>
+      </div>
+
+      <div class="form-section">Availability</div>
+      <div class="toggle-wrap" style="width:fit-content;gap:12px;">
+        <label style="font-size:13px;cursor:pointer;" for="f-otw">Open to Work</label>
+        <label class="toggle">
+          <input type="checkbox" id="f-otw" />
+          <span class="toggle-thumb"></span>
+        </label>
+      </div>
+
+      <div id="add-error" style="margin-top:12px;color:var(--red);font-size:12px;display:none;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('add')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitAddCandidate()">Add Candidate</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Bulk Upload Modal ───────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-bulk">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Bulk Upload Candidates</h2>
+      <button class="modal-close" onclick="closeModal('bulk')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-bar">
+        <div class="tab active" onclick="switchBulkTab('file')">File Upload</div>
+        <div class="tab" onclick="switchBulkTab('paste')">Paste JSON</div>
+      </div>
+
+      <div class="tab-content active" id="bulk-tab-file" style="margin-top:18px;">
+        <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+          <div style="font-size:32px;margin-bottom:10px;">📂</div>
+          <h4>Drop a .jsonl or .json file here</h4>
+          <p style="font-size:12px;margin-top:4px;">Or click to browse. Each line should be a candidate JSON object.</p>
+        </div>
+        <input type="file" id="file-input" accept=".jsonl,.json,.txt" style="display:none" onchange="handleFileSelect(event)" />
+        <div id="file-preview" style="margin-top:12px;font-size:12px;color:var(--text2);"></div>
+      </div>
+
+      <div class="tab-content" id="bulk-tab-paste" style="margin-top:18px;">
+        <label class="form-label" style="margin-bottom:6px;display:block;">Paste JSON array or JSONL</label>
+        <textarea class="form-input" id="bulk-paste" style="min-height:200px;width:100%;font-family:var(--mono);font-size:12px;" placeholder='[
+  {"name": "Priya Sharma", "current_title": "ML Engineer", "skills": ["Python", "TensorFlow"], "total_experience_years": 6},
+  {"name": "Rohan Mehta",  "current_title": "Data Scientist", "skills": ["Python", "Spark"], "total_experience_years": 4}
+]'></textarea>
+      </div>
+
+      <div id="bulk-result" style="margin-top:14px;padding:10px 12px;border-radius:6px;font-size:12px;display:none;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('bulk')">Cancel</button>
+      <button class="btn btn-primary" id="bulk-upload-btn" onclick="submitBulkUpload()">Upload Candidates</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast Area ──────────────────────────────────────────────────────────── -->
+<div class="toast-area" id="toast-area"></div>
+
+<script>
+// =============================================================================
+// Config
+// =============================================================================
+const API = (window.location.hostname === 'localhost' || window.location.protocol === 'file:')
+  ? 'http://localhost:5000'
+  : '';
+
+// =============================================================================
+// State
+// =============================================================================
+let state = {
+  candidates: [],
+  results:    [],
+  totalCands: 0,
+  page:       1,
+  pageSize:   20,
+  pipelineStatus: 'idle',
+  selectedResultId: null,
+  pollInterval: null,
+  bulkFileData: null,
+};
+
+// Score dimension colors
+const DIM_COLORS = {
+  semantic:       '#00D4FF',
+  skill:          '#00C896',
+  career:         '#7C83FD',
+  recruitability: '#F5A623',
+  market:         '#FF6B9D',
+  engagement:     '#4ECDC4',
+  salary:         '#A8E063',
+  location:       '#FFA07A',
+};
+
+const WEIGHTS_DEFAULT = {
+  semantic: 0.25, skill: 0.20, career: 0.15, recruitability: 0.15,
+  market: 0.10, engagement: 0.05, salary: 0.05, location: 0.05,
+};
+
+const STAGES = [
+  { id:1,  name:'Ingestion',              desc:'Load & validate candidates + JD' },
+  { id:2,  name:'Preprocessing',          desc:'Text clean, skill/title normalization' },
+  { id:3,  name:'JD Understanding',       desc:'Parse skills, seniority, industry' },
+  { id:4,  name:'Semantic Retrieval',     desc:'Embed candidates, FAISS top-K' },
+  { id:5,  name:'Feature Extraction',     desc:'8 feature dimensions per candidate' },
+  { id:6,  name:'Composite Scoring',      desc:'Weighted score combination' },
+  { id:7,  name:'Fraud Detection',        desc:'Honeypot, timeline, skill checks' },
+  { id:8,  name:'ELO Reranking',          desc:'Pairwise tournament on top-500 pool' },
+  { id:9,  name:'Final Selection',        desc:'Score merge, top-K selection' },
+  { id:10, name:'Reasoning & Output',     desc:'Evidence extraction, text generation' },
+];
+
+// =============================================================================
+// Navigation
+// =============================================================================
+function showPanel(name) {
+  ['candidates','pipeline','results'].forEach(p => {
+    document.getElementById(`panel-${p}`).classList.toggle('active', p === name);
+    document.getElementById(`nav-${p}`).classList.toggle('active', p === name);
+  });
+  if (name === 'candidates') loadCandidates();
+  if (name === 'pipeline')   { loadStats(); loadJD(); }
+  if (name === 'results')    loadResults();
+}
+
+// =============================================================================
+// API helpers
+// =============================================================================
+async function api(method, path, body = null) {
+  const opts = { method, headers: {} };
+  if (body) {
+    opts.body = JSON.stringify(body);
+    opts.headers['Content-Type'] = 'application/json';
+  }
+  try {
+    const r = await fetch(API + path, opts);
+    const j = await r.json();
+    return { ok: r.ok, status: r.status, data: j };
+  } catch(e) {
+    return { ok: false, status: 0, data: { message: e.message } };
+  }
+}
+
+async function checkApiHealth() {
+  const el = document.getElementById('api-indicator');
+  const r = await api('GET', '/api/health');
+  if (r.ok) {
+    el.textContent = '● API Connected';
+    el.className = 'api-status ok';
+  } else {
+    el.textContent = '● API Offline';
+    el.className = 'api-status';
+  }
+}
+
+// =============================================================================
+// Candidates Panel
+// =============================================================================
+let _searchTimer = null;
+function debouncedSearch() {
+  clearTimeout(_searchTimer);
+  _searchTimer = setTimeout(loadCandidates, 300);
+}
+
+async function loadCandidates() {
+  const q       = document.getElementById('cand-search').value.trim();
+  const otw     = document.getElementById('filter-otw').value;
+  const expVal  = document.getElementById('filter-exp').value;
+
+  let url = `/api/candidates?page=${state.page}&page_size=${state.pageSize}`;
+  if (q)   url += `&q=${encodeURIComponent(q)}`;
+  if (otw) url += `&open_to_work=${otw}`;
+  if (expVal) {
+    const [mn, mx] = expVal.split('-');
+    url += `&min_exp=${mn}&max_exp=${mx}`;
+  }
+
+  const r = await api('GET', url);
+  if (!r.ok) { toast('Failed to load candidates', 'error'); return; }
+
+  const { total, page, pages, candidates } = r.data.data;
+  state.candidates = candidates;
+  state.totalCands = total;
+
+  renderCandidatesTable(candidates);
+  renderPagination(page, pages);
+  document.getElementById('cand-count-badge').textContent = total;
+  document.getElementById('sb-total').textContent = total;
+}
+
+function renderCandidatesTable(candidates) {
+  const wrap = document.getElementById('cand-table-wrap');
+
+  if (!candidates.length) {
+    wrap.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><h3>No candidates found</h3><p>Try adjusting your search or filters.</p></div>`;
+    return;
+  }
+
+  const rows = candidates.map(c => {
+    const skills = (c.skills || []).slice(0,5).map(s =>
+      `<span class="chip">${esc(s)}</span>`).join('');
+    const otw = c.open_to_work
+      ? '<span class="badge-otw yes">Open</span>'
+      : '<span class="badge-otw no">—</span>';
+    return `<tr>
+      <td><div class="cand-name">${esc(c.name)}</div><div class="cand-title">${esc(c.current_title||'')}</div></td>
+      <td><span class="mono-sm">${esc(c.location||'—')}</span></td>
+      <td><div class="skill-chips">${skills}</div></td>
+      <td><span class="mono-sm">${c.years_exp||0} yrs</span></td>
+      <td>${otw}</td>
+      <td>
+        <button class="action-btn" onclick="viewCandidate('${c.id}')">View</button>
+        <button class="action-btn del" onclick="deleteCandidate('${c.id}', '${esc(c.name)}')">✕</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  wrap.innerHTML = `<table class="table">
+    <thead><tr>
+      <th>Candidate</th><th>Location</th><th>Skills</th><th>Exp</th><th>Availability</th><th>Actions</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function renderPagination(page, pages) {
+  const el = document.getElementById('cand-pagination');
+  if (pages <= 1) { el.innerHTML = ''; return; }
+  let html = `<button class="page-btn" onclick="goPage(${page-1})" ${page===1?'disabled':''}>‹</button>`;
+  for (let i = Math.max(1,page-2); i <= Math.min(pages,page+2); i++) {
+    html += `<button class="page-btn ${i===page?'active':''}" onclick="goPage(${i})">${i}</button>`;
+  }
+  html += `<button class="page-btn" onclick="goPage(${page+1})" ${page===pages?'disabled':''}>›</button>`;
+  el.innerHTML = html;
+}
+
+function goPage(p) {
+  state.page = p;
+  loadCandidates();
+}
+
+async function deleteCandidate(id, name) {
+  if (!confirm(`Remove ${name} from the candidate pool?`)) return;
+  const r = await api('DELETE', `/api/candidates/${id}`);
+  if (r.ok) { toast(`${name} removed.`, 'success'); loadCandidates(); loadStats(); }
+  else toast(r.data.message || 'Delete failed', 'error');
+}
+
+async function viewCandidate(id) {
+  const r = await api('GET', `/api/candidates/${id}`);
+  if (!r.ok) { toast('Could not load candidate', 'error'); return; }
+  const c = r.data.data;
+  alert(`${c.name}\n\nTitle: ${c.current_title||'—'}\nLocation: ${c.location||'—'}\nSkills: ${(c.skills||[]).join(', ')}\nExperience: ${c.total_experience_years||0} years\nSalary: $${(c.expected_salary_usd||0).toLocaleString()}\nOpen to Work: ${c.open_to_work?'Yes':'No'}`);
+}
+
+// =============================================================================
+// Add Candidate Modal
+// =============================================================================
+function openModal(name) {
+  document.getElementById(`modal-${name}`).classList.add('open');
+}
+function closeModal(name) {
+  document.getElementById(`modal-${name}`).classList.remove('open');
+  if (name === 'add') clearAddForm();
+  if (name === 'bulk') { document.getElementById('bulk-result').style.display='none'; state.bulkFileData=null; document.getElementById('file-preview').textContent=''; }
+}
+
+function clearAddForm() {
+  ['f-name','f-id','f-title','f-headline','f-location','f-email','f-skills',
+   'f-exp','f-salary','f-notice','f-endorse','f-views','f-searches','f-saves',
+   'f-response','f-github','f-active','f-conn','f-posts'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('f-otw').checked = false;
+  document.getElementById('add-error').style.display = 'none';
+}
+
+async function submitAddCandidate() {
+  const name = document.getElementById('f-name').value.trim();
+  const errEl = document.getElementById('add-error');
+  if (!name) {
+    errEl.textContent = 'Full name is required.';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  const skills = document.getElementById('f-skills').value
+    .split(',').map(s => s.trim()).filter(Boolean);
+
+  const payload = {
+    name,
+    id:                    document.getElementById('f-id').value.trim() || undefined,
+    current_title:         document.getElementById('f-title').value.trim(),
+    headline:              document.getElementById('f-headline').value.trim(),
+    location:              document.getElementById('f-location').value.trim(),
+    email:                 document.getElementById('f-email').value.trim(),
+    skills,
+    total_experience_years: parseFloat(document.getElementById('f-exp').value) || 0,
+    expected_salary_usd:   parseFloat(document.getElementById('f-salary').value) || null,
+    notice_period_days:    parseInt(document.getElementById('f-notice').value)   || 30,
+    endorsement_count:     parseInt(document.getElementById('f-endorse').value)  || 0,
+    profile_views_90d:     parseInt(document.getElementById('f-views').value)    || 0,
+    search_appearances_90d:parseInt(document.getElementById('f-searches').value) || 0,
+    recruiter_saves:       parseInt(document.getElementById('f-saves').value)    || 0,
+    response_rate:         parseFloat(document.getElementById('f-response').value)|| 0.5,
+    github_score:          parseFloat(document.getElementById('f-github').value) || 0,
+    last_active_days_ago:  parseInt(document.getElementById('f-active').value)   || 30,
+    connections:           parseInt(document.getElementById('f-conn').value)     || 0,
+    posts_last_90d:        parseInt(document.getElementById('f-posts').value)    || 0,
+    open_to_work:          document.getElementById('f-otw').checked,
+  };
+
+  const r = await api('POST', '/api/candidates', payload);
+  if (r.ok) {
+    toast(`${name} added successfully!`, 'success');
+    closeModal('add');
+    loadCandidates();
+    loadStats();
+  } else {
+    errEl.textContent = r.data.message || 'Failed to add candidate.';
+    errEl.style.display = 'block';
+  }
+}
+
+// =============================================================================
+// Bulk Upload Modal
+// =============================================================================
+function switchBulkTab(tab) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['file','paste'][i]===tab));
+  document.getElementById('bulk-tab-file').classList.toggle('active', tab==='file');
+  document.getElementById('bulk-tab-paste').classList.toggle('active', tab==='paste');
+}
+
+function onDragOver(e) { e.preventDefault(); document.getElementById('drop-zone').classList.add('drag'); }
+function onDragLeave()  { document.getElementById('drop-zone').classList.remove('drag'); }
+function onDrop(e) {
+  e.preventDefault();
+  document.getElementById('drop-zone').classList.remove('drag');
+  const file = e.dataTransfer.files[0];
+  if (file) readFile(file);
+}
+function handleFileSelect(e) {
+  const file = e.target.files[0];
+  if (file) readFile(file);
+}
+function readFile(file) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    state.bulkFileData = ev.target.result;
+    document.getElementById('file-preview').textContent =
+      `✓ Loaded: ${file.name} (${Math.round(file.size/1024)} KB) — ready to upload`;
+  };
+  reader.readAsText(file);
+}
+
+async function submitBulkUpload() {
+  const btn = document.getElementById('bulk-upload-btn');
+  const resultEl = document.getElementById('bulk-result');
+
+  // Determine source
+  let bodyText = state.bulkFileData || document.getElementById('bulk-paste').value.trim();
+  if (!bodyText) { toast('No data provided.', 'error'); return; }
+
+  btn.disabled = true;
+  btn.textContent = 'Uploading…';
+
+  // Try JSON array first, fall back to JSONL
+  let body, contentType;
+  try {
+    const parsed = JSON.parse(bodyText);
+    body = JSON.stringify(Array.isArray(parsed) ? parsed : [parsed]);
+    contentType = 'application/json';
+  } catch {
+    body = bodyText;
+    contentType = 'text/plain';
+  }
+
+  try {
+    const r = await fetch(API + '/api/candidates/bulk', {
+      method: 'POST',
+      headers: { 'Content-Type': contentType },
+      body,
+    });
+    const j = await r.json();
+    const d = j.data || {};
+
+    resultEl.style.display = 'block';
+    if (r.ok) {
+      resultEl.style.background = 'var(--green-dim)';
+      resultEl.style.color = 'var(--green)';
+      resultEl.style.border = '1px solid rgba(0,200,150,0.3)';
+      resultEl.innerHTML = `✓ <strong>${d.added}</strong> added &nbsp;·&nbsp; ${d.skipped} skipped &nbsp;·&nbsp; ${d.failed} failed<br/>Total candidates now: <strong>${d.total_candidates}</strong>`;
+      toast(`Bulk upload: ${d.added} candidates added.`, 'success');
+      loadCandidates();
+      loadStats();
+    } else {
+      resultEl.style.background = 'var(--red-dim)';
+      resultEl.style.color = 'var(--red)';
+      resultEl.style.border = '1px solid rgba(255,92,92,0.3)';
+      resultEl.textContent = j.message || 'Upload failed.';
+    }
+  } catch(e) {
+    resultEl.style.display = 'block';
+    resultEl.textContent = `Error: ${e.message}`;
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Upload Candidates';
+}
+
+// =============================================================================
+// Pipeline Panel
+// =============================================================================
+function initWeightsPanel() {
+  const container = document.getElementById('weights-panel');
+  container.innerHTML = Object.entries(WEIGHTS_DEFAULT).map(([dim, val]) => `
+    <div class="weight-row">
+      <label>${dim}</label>
+      <input type="range" class="weight-slider" id="w-${dim}" min="0" max="1" step="0.01" value="${val}" oninput="updateWeightsSum()" />
+      <span class="weight-val" id="wv-${dim}">${val.toFixed(2)}</span>
+    </div>`).join('');
+  updateWeightsSum();
+}
+
+function updateWeightsSum() {
+  let total = 0;
+  Object.keys(WEIGHTS_DEFAULT).forEach(dim => {
+    const v = parseFloat(document.getElementById(`w-${dim}`).value);
+    document.getElementById(`wv-${dim}`).textContent = v.toFixed(2);
+    total += v;
+  });
+  const el = document.getElementById('weights-sum');
+  el.textContent = `sum = ${total.toFixed(2)}`;
+  el.style.color = Math.abs(total - 1) < 0.01 ? 'var(--green)' : 'var(--red)';
+}
+
+function initStageList() {
+  const el = document.getElementById('stage-list');
+  el.innerHTML = STAGES.map(s => `
+    <div class="stage-item" id="stage-${s.id}">
+      <div class="stage-num" id="stage-num-${s.id}">${s.id}</div>
+      <div class="stage-info">
+        <h4>${s.name}</h4>
+        <p>${s.desc}</p>
+      </div>
+    </div>`).join('');
+}
+
+async function loadJD() {
+  const r = await api('GET', '/api/jd');
+  if (r.ok && r.data.data?.text) {
+    document.getElementById('jd-input').value = r.data.data.text;
+    const wc = r.data.data.word_count;
+    document.getElementById('jd-status').textContent = `${wc} words loaded`;
+  }
+}
+
+async function saveJD() {
+  const text = document.getElementById('jd-input').value.trim();
+  if (!text) { toast('JD cannot be empty.', 'error'); return; }
+  const r = await api('PUT', '/api/jd', { text });
+  if (r.ok) {
+    toast('Job description saved.', 'success');
+    document.getElementById('jd-status').textContent = `${r.data.data.word_count} words saved ✓`;
+  } else toast(r.data.message || 'Save failed', 'error');
+}
+
+async function loadStats() {
+  const r = await api('GET', '/api/stats');
+  if (!r.ok) return;
+  const d = r.data.data;
+  const c = d.candidates;
+  const p = d.pipeline;
+
+  document.getElementById('sb-total').textContent    = c.total;
+  document.getElementById('sb-otw').textContent      = c.open_to_work;
+  document.getElementById('sb-last-run').textContent = p.last_run_at ? new Date(p.last_run_at).toLocaleTimeString() : '—';
+  document.getElementById('sb-duration').textContent = p.duration_seconds ? `${p.duration_seconds}s` : '—';
+  document.getElementById('ps-total').textContent    = c.total;
+  document.getElementById('ps-otw').textContent      = c.open_to_work;
+  document.getElementById('ps-ranked').textContent   = p.total_ranked || 0;
+  document.getElementById('results-count-badge').textContent = p.total_ranked || 0;
+
+  updatePipelinePill(p.status);
+}
+
+function updatePipelinePill(status) {
+  state.pipelineStatus = status;
+  const pill = document.getElementById('pipeline-pill');
+  const text = document.getElementById('pipeline-status-text');
+  pill.className = `pill ${status}`;
+  text.textContent = { idle:'Idle', running:'Running…', done:'Done', error:'Error' }[status] || status;
+
+  const btn = document.getElementById('run-btn');
+  const btnText = document.getElementById('run-btn-text');
+  if (status === 'running') {
+    btn.disabled = true;
+    btn.classList.add('running');
+    btnText.textContent = 'Pipeline Running…';
+  } else {
+    btn.disabled = false;
+    btn.classList.remove('running');
+    btnText.textContent = 'Run Ranking Pipeline';
+  }
+}
+
+function getWeights() {
+  const w = {};
+  Object.keys(WEIGHTS_DEFAULT).forEach(dim => {
+    w[dim] = parseFloat(document.getElementById(`w-${dim}`).value);
+  });
+  return w;
+}
+
+function addLog(msg, type='info') {
+  const box = document.getElementById('log-box');
+  const ts  = new Date().toLocaleTimeString();
+  const div = document.createElement('div');
+  div.className = 'log-line';
+  div.innerHTML = `<span class="ts">${ts}</span><span class="${type}">${msg}</span>`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function triggerPipeline() {
+  const weights = getWeights();
+  const sum = Object.values(weights).reduce((a,b)=>a+b,0);
+  if (Math.abs(sum - 1.0) > 0.01) {
+    toast(`Weights must sum to 1.0 (current: ${sum.toFixed(2)})`, 'error');
+    return;
+  }
+
+  const body = {
+    top_k:       parseInt(document.getElementById('opt-topk').value)    || 100,
+    rerank_k:    parseInt(document.getElementById('opt-rerankk').value) || 500,
+    skip_rerank: document.getElementById('opt-rerank').checked,
+    skip_fraud:  document.getElementById('opt-fraud').checked,
+    async:       document.getElementById('opt-async').checked,
+    debug:       document.getElementById('opt-debug').checked,
+    weights,
+  };
+
+  addLog('Triggering pipeline…');
+  updatePipelinePill('running');
+  resetStages();
+
+  const r = await api('POST', '/api/rank', body);
+  if (!r.ok) {
+    addLog(r.data.message || 'Failed to start', 'err');
+    updatePipelinePill('error');
+    toast(r.data.message || 'Pipeline failed to start', 'error');
+    return;
+  }
+
+  addLog(`Pipeline started — ${r.data.data?.input_count || 0} candidates in pool`, 'ok');
+  toast('Pipeline started! Polling for results…', 'info');
+
+  if (body.async) {
+    startPolling();
+  } else {
+    // Blocking mode — results already in response
+    updatePipelinePill('done');
+    addLog('Pipeline complete (blocking mode)', 'ok');
+    if (r.data.data?.results) {
+      state.results = r.data.data.results;
+      toast(`Done! ${state.results.length} candidates ranked.`, 'success');
+    }
+  }
+}
+
+function resetStages() {
+  STAGES.forEach(s => {
+    const num = document.getElementById(`stage-num-${s.id}`);
+    if (num) { num.className = 'stage-num'; num.textContent = s.id; }
+  });
+}
+
+function animateStage(id, status) {
+  const num = document.getElementById(`stage-num-${id}`);
+  if (!num) return;
+  num.className = `stage-num ${status}`;
+  if (status === 'done') num.textContent = '✓';
+}
+
+function startPolling() {
+  if (state.pollInterval) clearInterval(state.pollInterval);
+  let stageSimIdx = 0;
+  const stageTimer = setInterval(() => {
+    if (stageSimIdx < STAGES.length) {
+      if (stageSimIdx > 0) animateStage(stageSimIdx, 'done');
+      animateStage(stageSimIdx + 1, 'active');
+      stageSimIdx++;
+    } else {
+      clearInterval(stageTimer);
+    }
+  }, 800);
+
+  state.pollInterval = setInterval(async () => {
+    const r = await api('GET', '/api/stats');
+    if (!r.ok) return;
+    const p = r.data.data.pipeline;
+    updatePipelinePill(p.status);
+
+    if (p.status === 'done') {
+      clearInterval(state.pollInterval);
+      clearInterval(stageTimer);
+      STAGES.forEach(s => animateStage(s.id, 'done'));
+      addLog(`Done in ${p.duration_seconds}s — ${p.total_ranked} candidates ranked`, 'ok');
+      toast(`Pipeline complete! ${p.total_ranked} candidates ranked.`, 'success');
+      loadStats();
+      document.getElementById('results-count-badge').textContent = p.total_ranked;
+    } else if (p.status === 'error') {
+      clearInterval(state.pollInterval);
+      clearInterval(stageTimer);
+      addLog(`Error: ${p.error}`, 'err');
+      toast(`Pipeline error: ${p.error}`, 'error');
+      updatePipelinePill('error');
+    }
+  }, 2000);
+}
+
+// =============================================================================
+// Results Panel
+// =============================================================================
+async function loadResults() {
+  const r = await api('GET', '/api/results');
+  if (!r.ok) { toast('Could not load results', 'error'); return; }
+  state.results = r.data.data?.results || [];
+  renderResults(state.results);
+}
+
+function filterResults() {
+  const q = (document.getElementById('result-search').value || '').toLowerCase();
+  const minScore = parseFloat(document.getElementById('result-min-score').value) || 0;
+  const filtered = state.results.filter(r =>
+    (r.name||'').toLowerCase().includes(q) &&
+    (r.final_score || 0) >= minScore
+  );
+  renderResults(filtered);
+}
+
+function renderResults(results) {
+  const el = document.getElementById('results-list');
+
+  if (!results.length) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📊</div><h3>No results</h3><p>Run the pipeline or adjust filters.</p></div>`;
+    return;
+  }
+
+  el.innerHTML = results.map((r, i) => {
+    const hasFraud = r.fraud_flags && Object.values(r.fraud_flags).some(Boolean);
+    const rankClass = i===0?'gold':i===1?'silver':i===2?'bronze':'';
+    const pct = Math.round((r.final_score||0)*100);
+    return `<div class="result-card ${state.selectedResultId===r.candidate_id?'selected':''}" onclick="selectResult('${r.candidate_id}')">
+      <div class="rank-badge ${rankClass}">#${r.rank}</div>
+      <div class="result-info">
+        <div class="result-name">${esc(r.name||'Unknown')} ${hasFraud?'<span class="fraud-icon" title="Fraud flags detected">⚠</span>':''}</div>
+        <div class="result-title">${esc(r.current_title||r.headline||'')}</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-bar-fill" style="width:${pct}%;animation-delay:${i*30}ms"></div></div>
+          <span class="score-num">${(r.final_score||0).toFixed(3)}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectResult(id) {
+  state.selectedResultId = id;
+  const result = state.results.find(r => r.candidate_id === id);
+  renderResultDetail(result);
+  // Re-render list to update selection highlight
+  filterResults();
+}
+
+function renderResultDetail(r) {
+  const el = document.getElementById('results-detail');
+  if (!r) {
+    el.innerHTML = `<div class="detail-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/></svg><div>Select a candidate to view details.</div></div>`;
+    return;
+  }
+
+  const sb = r.score_breakdown || {};
+  const dims = ['semantic','skill','career','recruitability','market','engagement','salary','location'];
+  const dimBars = dims.map(d => {
+    const val = typeof sb[d] === 'number' ? sb[d] : 0;
+    const color = DIM_COLORS[d] || 'var(--cyan)';
+    return `<div class="dim-row">
+      <span class="dim-label">${d}</span>
+      <div class="dim-bar"><div class="dim-fill" style="width:${Math.round(val*100)}%;background:${color}"></div></div>
+      <span class="dim-val">${val.toFixed(2)}</span>
+    </div>`;
+  }).join('');
+
+  const flags = r.fraud_flags || {};
+  const flagChips = ['honeypot','timeline','skill','experience'].map(f =>
+    `<span class="flag-chip ${flags[f]?'bad':'ok'}">${f}: ${flags[f]?'⚠ flagged':'✓ clean'}</span>`
+  ).join('');
+
+  el.innerHTML = `
+    <div class="detail-rank">Rank #${r.rank} &nbsp;·&nbsp; ID: ${r.candidate_id}</div>
+    <div class="detail-name">${esc(r.name||'Unknown')}</div>
+    <div class="detail-meta">${esc(r.current_title||'')}${r.location?' · '+esc(r.location):''}</div>
+    <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--cyan);margin-bottom:16px;">${(r.final_score||0).toFixed(4)}</div>
+
+    <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:10px;">Score Breakdown</div>
+    ${dimBars}
+
+    <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin:14px 0 8px;">Fraud Detection</div>
+    <div class="fraud-flags">${flagChips}</div>
+
+    ${r.reasoning ? `
+    <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin:14px 0 8px;">Reasoning</div>
+    <div class="reasoning-box">${esc(r.reasoning)}</div>` : ''}
+  `;
+}
+
+async function clearResults() {
+  if (!confirm('Clear all ranking results?')) return;
+  const r = await api('DELETE', '/api/results');
+  if (r.ok) {
+    state.results = [];
+    state.selectedResultId = null;
+    renderResults([]);
+    renderResultDetail(null);
+    toast('Results cleared.', 'success');
+    document.getElementById('results-count-badge').textContent = 0;
+    loadStats();
+  } else toast('Failed to clear results', 'error');
+}
+
+function exportResults() {
+  if (!state.results.length) { toast('No results to export.', 'error'); return; }
+  const blob = new Blob([JSON.stringify(state.results, null, 2)], { type: 'application/json' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = `ai_recruiter_results_${Date.now()}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  toast('Results exported.', 'success');
+}
+
+// =============================================================================
+// Toast
+// =============================================================================
+function toast(msg, type='info') {
+  const area = document.getElementById('toast-area');
+  const el   = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  area.appendChild(el);
+  setTimeout(() => { el.style.opacity='0'; el.style.transform='translateX(30px)'; el.style.transition='400ms'; setTimeout(()=>el.remove(), 400); }, 3200);
+}
+
+// =============================================================================
+// Utilities
+// =============================================================================
+function esc(str) {
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => {
+    if (e.target === el) {
+      const id = el.id.replace('modal-','');
+      closeModal(id);
+    }
+  });
+});
+
+// =============================================================================
+// Boot
+// =============================================================================
+(async function init() {
+  initWeightsPanel();
+  initStageList();
+  await checkApiHealth();
+  await loadCandidates();
+  await loadStats();
+
+  // Periodic health + stats refresh every 5s
+  setInterval(async () => {
+    await checkApiHealth();
+    await loadStats();
+    if (state.pipelineStatus === 'done') {
+      await loadResults();
+    }
+  }, 5000);
+})();
+</script>
+</body>
+</html>

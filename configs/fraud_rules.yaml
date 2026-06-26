@@ -1,0 +1,214 @@
+# ============================================================================
+# configs/fraud_rules.yaml
+# ============================================================================
+# Fraud detection thresholds and penalty configuration for the AI Recruiter.
+#
+# Used by:
+#   - src/fraud_detection/honeypot_detector.py       → Rule Family 1 & 2
+#   - src/fraud_detection/timeline_validator.py      → Rule Family 3 & 4
+#   - src/fraud_detection/skill_consistency_checker.py → Rule Family 5 & 6
+#   - src/fraud_detection/experience_checker.py      → Rule Family 7 & 8
+#   - src/fraud_detection/fraud_penalty.py           → Penalty multipliers
+#
+# Tuning guide:
+#   - Raise thresholds to be more permissive (fewer flags)
+#   - Lower thresholds to be more aggressive (more flags)
+#   - Penalty of 0.0 = hard disqualification
+#   - Penalty of 1.0 = no penalty (pass-through)
+# ============================================================================
+
+
+# ── Rule Family 1: Honeypot — Skill Tenure Exceeds Career Tenure ─────────────
+# Flags candidates where a single skill duration exceeds their total
+# professional experience (physically impossible).
+# Source: honeypot_detector.py → Rule Family 1
+
+honeypot_skill_vs_career:
+  enabled: true
+  description: >
+    Flag if any single skill duration (months) is greater than the candidate's
+    total professional experience duration (months). E.g., claiming 5 years of
+    Python when only 3 years total experience exists.
+  # Minimum career duration to apply the check (avoids false-positives on new grads)
+  min_career_months_to_check: 6
+  # Flag trigger: skill_duration > total_career_months * tolerance_ratio
+  # Set to 1.0 for exact check; >1.0 adds tolerance buffer
+  skill_career_ratio_tolerance: 1.05
+  severity: critical
+  penalty_multiplier: 0.00   # Hard disqualification
+
+
+# ── Rule Family 2: Honeypot — Hyper-Inflated Skill Duration ──────────────────
+# Flags skills claiming an impossibly long continuous usage window.
+# Source: honeypot_detector.py → Rule Family 2
+
+honeypot_skill_duration_cap:
+  enabled: true
+  description: >
+    Flag any single skill claiming more than max_skill_duration_months of
+    continuous hands-on experience (e.g., 20+ years of a framework that is
+    only 10 years old).
+  max_skill_duration_months: 240   # 20 years — absolute ceiling
+  # Secondary softer threshold that triggers a warning (not a flag)
+  warning_threshold_months: 144   # 12 years — log a warning but do not flag
+  severity: critical
+  penalty_multiplier: 0.00
+
+
+# ── Rule Family 3: Timeline — Extreme Job-Hopping Frequency ──────────────────
+# Flags candidates with an unnaturally high proportion of very short tenures.
+# Source: timeline_validator.py
+
+timeline_job_hopping:
+  enabled: true
+  description: >
+    Flag if the candidate has more than job_count_threshold roles AND the
+    ratio of short tenures (< short_tenure_months) exceeds hop_ratio_threshold.
+    Designed to catch bot-generated profiles with unrealistic churn patterns.
+  # Minimum number of jobs before this rule is applied
+  job_count_threshold: 6
+  # Duration below which a role is considered a "short tenure"
+  short_tenure_months: 3
+  # Ratio of short tenures above which the profile is flagged
+  hop_ratio_threshold: 0.70    # 70% of roles lasting < 3 months = suspicious
+  severity: medium
+  penalty_multiplier: 0.50    # 50% score reduction
+
+
+# ── Rule Family 4: Timeline — Single Gap Anomaly ─────────────────────────────
+# Flags candidates with a single unexplained employment gap exceeding threshold.
+# (Planned rule — provides config scaffolding for future implementation)
+
+timeline_gap_anomaly:
+  enabled: false               # Not yet implemented in timeline_validator.py
+  description: >
+    Flag profiles with an employment gap larger than max_gap_months between
+    consecutive roles, with no education or self-employment explanation.
+  max_gap_months: 18
+  severity: low
+  penalty_multiplier: 0.85    # Mild 15% reduction
+
+
+# ── Rule Family 5: Skill Consistency — Identical Duration Padding ─────────────
+# Flags bulk skill padding where most skills share the same exact duration,
+# a common signal of bot-generated or copy-pasted profiles.
+# Source: skill_consistency_checker.py
+
+skill_identical_duration:
+  enabled: true
+  description: >
+    Flag if the candidate lists more than min_skill_count skills AND the most
+    common duration value appears in more than identical_duration_ratio of all
+    skills. Typical bot pattern: 30+ skills all claiming exactly "24 months".
+  # Minimum number of skills before this rule activates
+  min_skill_count: 15
+  # Fraction of skills sharing the exact same duration to trigger flag
+  identical_duration_ratio: 0.85
+  severity: medium
+  penalty_multiplier: 0.50
+
+
+# ── Rule Family 6: Skill Consistency — Endorsement Anomaly ───────────────────
+# Flags profiles where endorsement counts are suspiciously round or uniform.
+# (Planned rule — provides config scaffolding for future implementation)
+
+skill_endorsement_anomaly:
+  enabled: false               # Not yet implemented in skill_consistency_checker.py
+  description: >
+    Flag if every endorsed skill has an identical or perfectly round endorsement
+    count (e.g., exactly 100 endorsements on 20 different skills), indicating
+    possible manufactured social proof.
+  round_number_threshold: 5    # Endorsement count divisible by this = suspicious
+  uniform_ratio_threshold: 0.90
+  severity: low
+  penalty_multiplier: 0.80
+
+
+# ── Rule Family 7: Experience Integrity — Title vs Tenure Mismatch ─────────────
+# Catches candidates claiming senior leadership titles with minimal experience.
+# Source: experience_checker.py
+
+experience_title_mismatch:
+  enabled: true
+  description: >
+    Flag if the current_title contains a senior leadership keyword AND the
+    total career experience is below min_months_for_lead. E.g., claiming
+    "Principal Architect" with only 18 months of experience.
+  # Keywords that indicate a leadership-tier title
+  senior_title_keywords:
+    - lead
+    - principal
+    - director
+    - architect
+    - manager
+    - head
+    - vp
+    - "vice president"
+    - chief
+    - fellow
+  # Minimum career months required to legitimately hold a lead+ title
+  min_months_for_lead: 24      # 2 years minimum
+  min_months_for_principal: 60 # 5 years minimum for principal/architect
+  severity: high
+  penalty_multiplier: 0.50
+
+
+# ── Rule Family 8: Experience Integrity — Total Duration Inflation ─────────────
+# Flags when summed experience duration far exceeds plausible career length.
+# (Planned rule — provides config scaffolding for future implementation)
+
+experience_duration_inflation:
+  enabled: false               # Not yet implemented in experience_checker.py
+  description: >
+    Flag if the total months across all experience entries exceeds
+    max_plausible_career_months, accounting for a reasonable work-start age.
+    Catches profiles that pad each role's duration to inflate overall seniority.
+  max_plausible_career_months: 480   # 40-year career ceiling
+  severity: high
+  penalty_multiplier: 0.40
+
+
+# ── Global Penalty Settings ───────────────────────────────────────────────────
+# Applied in fraud_penalty.py when any flag is triggered.
+
+penalty_settings:
+  # Composite penalty when ANY fraud flag fires (current implementation)
+  any_flag_penalty_multiplier: 0.50
+
+  # If multi-flag graduated penalty is implemented in future:
+  graduated_penalties:
+    one_flag:   0.50    # Any single flag → 50% score reduction
+    two_flags:  0.25    # Two flags → 75% score reduction
+    three_plus: 0.00    # Three or more flags → hard disqualification
+
+  # Whether flagged candidates are excluded from the final top-K entirely
+  hard_exclude_critical: true    # critical severity = always excluded
+  hard_exclude_high: false       # high severity = penalised but not excluded
+  hard_exclude_medium: false
+  hard_exclude_low: false
+
+
+# ── Severity Legend ───────────────────────────────────────────────────────────
+
+severity_definitions:
+  critical:
+    description: Physically impossible data — certain fabrication
+    action: Hard disqualify (score = 0.0)
+  high:
+    description: Strong statistical anomaly — very likely fabrication
+    action: Heavy penalty (50% score reduction)
+  medium:
+    description: Unusual pattern — probable bot or padding
+    action: Moderate penalty (50% score reduction)
+  low:
+    description: Weak signal — warrants human review
+    action: Mild penalty (10–20% score reduction)
+
+
+# ── Audit Logging ─────────────────────────────────────────────────────────────
+
+audit:
+  log_all_flags: true          # Write every flag event to logs/fraud_audit.log
+  log_clean_profiles: false    # Skip logging profiles that pass all checks
+  include_evidence: true       # Include the triggering field values in log output
+  max_audit_records: 10000     # Cap audit log size per pipeline run

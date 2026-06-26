@@ -1,0 +1,353 @@
+# ============================================================================
+# configs/title_mappings.yaml
+# ============================================================================
+# Canonical job title vocabulary for the AI Recruiter pipeline.
+#
+# Used by:
+#   - src/preprocessing/title_normalizer.py   → raw title → canonical form
+#   - src/jd_understanding/seniority_detector.py → seniority band detection
+#   - src/features/experience_features.py     → career progression scoring
+#
+# Structure:
+#   canonical_title:
+#     aliases:   [raw title strings that map to this canonical form]
+#     seniority: junior | mid | senior | lead | principal | executive
+#     function:  engineering | data_science | research | management | product
+#     level:     numeric ladder 1 (intern) → 10 (CTO/VP)
+# ============================================================================
+
+
+# ── Seniority Keyword Triggers ────────────────────────────────────────────────
+# Used by seniority_detector.py to classify JD seniority from text.
+
+seniority_keywords:
+  executive:  [cto, vp, "vice president", "chief", director, head]
+  principal:  [principal, architect, distinguished, fellow, "staff engineer"]
+  lead:       [lead, tech lead, "technical lead", manager, "engineering manager", "team lead"]
+  senior:     [senior, sr, "sr.", experienced, "5+ years", "5 years", "7+ years"]
+  mid:        [mid, "3+ years", "3 years", "2+ years", associate, "mid-level"]
+  junior:     [junior, jr, "jr.", entry, "entry level", "entry-level", graduate, fresher]
+  intern:     [intern, internship, trainee, apprentice]
+
+
+# ── Seniority Level Ladder ────────────────────────────────────────────────────
+# Numeric representation of seniority for career progression scoring.
+# Used by experience_features.py to compute role_transitions quality.
+
+seniority_levels:
+  intern:     1
+  junior:     2
+  mid:        3
+  senior:     4
+  lead:       5
+  principal:  6
+  director:   7
+  vp:         8
+  executive:  9
+
+
+# ── Canonical Title Definitions ───────────────────────────────────────────────
+
+# ── Intern / Entry Level ─────────────────────────────────────────
+
+ml_intern:
+  aliases:
+    - ml intern
+    - machine learning intern
+    - ai intern
+    - data science intern
+    - deep learning intern
+    - nlp intern
+    - research intern
+    - software intern
+    - engineering intern
+    - ai research intern
+  seniority: intern
+  function: engineering
+  level: 1
+
+data_analyst:
+  aliases:
+    - data analyst
+    - business analyst
+    - analytics analyst
+    - reporting analyst
+    - bi analyst
+    - business intelligence analyst
+    - insights analyst
+  seniority: junior
+  function: data_science
+  level: 2
+
+# ── Junior Level ─────────────────────────────────────────────────
+
+junior_ml_engineer:
+  aliases:
+    - junior ml engineer
+    - jr ml engineer
+    - jr. ml engineer
+    - junior machine learning engineer
+    - associate ml engineer
+    - ml engineer i
+    - machine learning engineer i
+    - associate data scientist
+    - junior data scientist
+    - jr data scientist
+    - junior nlp engineer
+    - junior ai engineer
+    - software engineer ml
+  seniority: junior
+  function: engineering
+  level: 2
+
+# ── Mid Level ────────────────────────────────────────────────────
+
+ml_engineer:
+  aliases:
+    - ml engineer
+    - machine learning engineer
+    - machine learning engineer ii
+    - ai engineer
+    - artificial intelligence engineer
+    - applied ml engineer
+    - applied scientist
+    - data scientist
+    - nlp engineer
+    - nlp developer
+    - computer vision engineer
+    - cv engineer
+    - deep learning engineer
+    - ai developer
+    - ml developer
+    - model engineer
+    - research engineer
+    - applied research engineer
+    - conversational ai engineer
+    - dialogue systems engineer
+    - speech engineer
+    - recommendation engineer
+    - ranking engineer
+  seniority: mid
+  function: engineering
+  level: 3
+
+data_scientist:
+  aliases:
+    - data scientist
+    - data science engineer
+    - quantitative analyst
+    - decision scientist
+    - ml scientist
+    - ai scientist
+    - applied data scientist
+    - product data scientist
+  seniority: mid
+  function: data_science
+  level: 3
+
+# ── Senior Level ─────────────────────────────────────────────────
+
+senior_ml_engineer:
+  aliases:
+    - senior ml engineer
+    - sr ml engineer
+    - sr. ml engineer
+    - senior machine learning engineer
+    - senior ai engineer
+    - senior nlp engineer
+    - senior deep learning engineer
+    - senior applied scientist
+    - senior research engineer
+    - senior data scientist
+    - sr data scientist
+    - sr. data scientist
+    - senior conversational ai engineer
+    - senior computer vision engineer
+    - senior genai engineer
+    - genai engineer
+    - llm engineer
+    - senior llm engineer
+    - rag engineer
+    - senior rag engineer
+    - senior nlp scientist
+    - nlp scientist
+    - senior applied ml engineer
+    - senior ai developer
+  seniority: senior
+  function: engineering
+  level: 4
+
+# ── Lead / Staff Level ────────────────────────────────────────────
+
+ml_tech_lead:
+  aliases:
+    - ml tech lead
+    - ml technical lead
+    - tech lead ml
+    - machine learning tech lead
+    - ai tech lead
+    - ai technical lead
+    - staff ml engineer
+    - staff machine learning engineer
+    - staff engineer ml
+    - staff ai engineer
+    - ml team lead
+    - nlp team lead
+    - senior nlp scientist
+    - lead ml engineer
+    - lead data scientist
+    - lead ai engineer
+    - ml lead
+    - ai lead
+    - data science lead
+  seniority: lead
+  function: engineering
+  level: 5
+
+engineering_manager:
+  aliases:
+    - engineering manager
+    - em
+    - manager software engineering
+    - manager ml engineering
+    - ml manager
+    - ai manager
+    - data science manager
+    - manager data science
+  seniority: lead
+  function: management
+  level: 5
+
+# ── Principal / Architect Level ───────────────────────────────────
+
+ai_architect:
+  aliases:
+    - ai architect
+    - ml architect
+    - machine learning architect
+    - data architect
+    - solutions architect ai
+    - principal ml engineer
+    - principal machine learning engineer
+    - principal data scientist
+    - principal ai engineer
+    - principal engineer ml
+    - principal nlp engineer
+    - distinguished engineer
+    - staff scientist
+    - principal scientist
+    - principal research engineer
+    - ml platform architect
+    - ai platform architect
+  seniority: principal
+  function: engineering
+  level: 6
+
+# ── Director Level ────────────────────────────────────────────────
+
+director_of_ai:
+  aliases:
+    - director of ai
+    - director of machine learning
+    - director of data science
+    - director of engineering
+    - director ai
+    - director ml
+    - director data science
+    - director of nlp
+    - group manager
+    - senior manager
+    - senior engineering manager
+  seniority: director
+  function: management
+  level: 7
+
+# ── VP Level ─────────────────────────────────────────────────────
+
+vp_of_ai:
+  aliases:
+    - vp of ai
+    - vp ai
+    - vp machine learning
+    - vp of machine learning
+    - vp of data science
+    - vp data
+    - vice president ai
+    - vice president data science
+    - vice president engineering
+  seniority: vp
+  function: management
+  level: 8
+
+# ── Executive / C-Suite ───────────────────────────────────────────
+
+cto:
+  aliases:
+    - cto
+    - chief technology officer
+    - chief ai officer
+    - caio
+    - chief data officer
+    - cdo
+    - chief science officer
+    - cso
+    - head of ai
+    - head of engineering
+    - head of ml
+    - head of data
+    - head of data science
+  seniority: executive
+  function: management
+  level: 9
+
+
+# ── Function Family Groups ────────────────────────────────────────────────────
+# Used for career trajectory analysis — same-function promotions score higher.
+
+function_families:
+  engineering:
+    - ml_intern
+    - junior_ml_engineer
+    - ml_engineer
+    - senior_ml_engineer
+    - ml_tech_lead
+    - ai_architect
+
+  data_science:
+    - data_analyst
+    - data_scientist
+    - senior_ml_engineer
+    - ml_tech_lead
+    - ai_architect
+
+  research:
+    - ml_intern
+    - junior_ml_engineer
+    - ml_engineer
+    - senior_ml_engineer
+    - ai_architect
+
+  management:
+    - engineering_manager
+    - director_of_ai
+    - vp_of_ai
+    - cto
+
+
+# ── Normalisation Text Replacements ──────────────────────────────────────────
+# Applied by title_normalizer.py before canonical lookup.
+# Extends the hardcoded sr./jr. replacements in the source.
+
+text_replacements:
+  "sr.":    senior
+  "jr.":    junior
+  "sr ":    "senior "
+  "jr ":    "junior "
+  "mgr":    manager
+  "eng.":   engineer
+  "sci.":   scientist
+  "tech.":  technical
+  "tech ":  "technical "
+  "i ":     " "         # Strip level suffixes like "Engineer I"
+  "ii ":    " "
+  "iii ":   " "

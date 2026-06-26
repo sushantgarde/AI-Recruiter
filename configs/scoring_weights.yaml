@@ -1,0 +1,113 @@
+# ============================================================================
+# configs/scoring_weights.yaml
+# ============================================================================
+# Defines the weighted contribution of each scoring dimension to the final
+# composite candidate score used in rank.py → RankConfig.
+#
+# Rules:
+#   - All weights under `composite` MUST sum to exactly 1.0
+#   - Sub-weights within each dimension are used internally by that scorer
+#   - Edit these to tune ranking behaviour without touching source code
+#   - Use `make run-debug` after changes to validate weight sum assertion
+# ============================================================================
+
+# ── Primary Composite Weights ────────────────────────────────────────────────
+# Controls how much each scoring dimension contributes to the final ranking.
+# Maps directly to RankConfig.weights in rank.py.
+
+composite:
+  semantic:       0.25   # JD–candidate semantic similarity via embedding cosine
+  skill:          0.20   # Skill coverage ratio, endorsements, and duration depth
+  career:         0.15   # Experience years, job stability, and career progression
+  recruitability: 0.15   # Open-to-work signal, response rate, notice period
+  market:         0.10   # External demand signals: profile views, search appearances
+  engagement:     0.05   # Platform activity: posts, GitHub activity, recency
+  salary:         0.05   # Budget compliance — penalizes overflow above JD range
+  location:       0.05   # Geo-match with JD location or relocation willingness
+  # ── weight sum must equal 1.0 ──────────────────────────────────────────────
+
+
+# ── Skill Score Sub-Weights ──────────────────────────────────────────────────
+# Used inside src/scoring/skill_score.py → compute_skill_score()
+
+skill_scorer:
+  match_ratio_weight:     0.50   # Fraction of required JD skills matched
+  endorsement_weight:     0.25   # Peer endorsement count (log-scaled to 50)
+  duration_weight:        0.25   # Months of hands-on skill usage (capped at 60)
+  endorsement_cap:        50     # Endorsements above this yield max bonus (1.0)
+  duration_cap_months:    60     # Duration above this yields max bonus (1.0)
+
+
+# ── Career Score Sub-Weights ─────────────────────────────────────────────────
+# Used inside src/scoring/career_score.py → compute_career_score()
+
+career_scorer:
+  experience_weight:      0.60   # Total years of professional experience
+  stability_weight:       0.40   # Average tenure per role (job stability index)
+  experience_target_yrs:  5.0    # Years to reach max experience_factor (1.0)
+  stability_target_months: 24.0  # Avg months/role for max stability factor (1.0)
+
+
+# ── Recruitability Score Sub-Weights ─────────────────────────────────────────
+# Used inside src/scoring/recruitability_score.py
+
+recruitability_scorer:
+  open_to_work_weight:    0.30   # Binary flag: is candidate actively seeking?
+  response_rate_weight:   0.30   # Historical message response rate [0–1]
+  interview_completion_weight: 0.20  # Past interview completion rate [0–1]
+  notice_period_weight:   0.20   # Shorter notice = higher score
+  max_notice_days:        180    # Notice period beyond this = 0 score contribution
+
+
+# ── Market Score Sub-Weights ──────────────────────────────────────────────────
+# Used inside src/scoring/market_score.py
+
+market_scorer:
+  saved_multiplier:       5.0    # Weight per recruiter "save" action
+  views_multiplier:       0.2    # Weight per profile view
+  appearances_multiplier: 0.05   # Weight per search appearance
+
+
+# ── Engagement Score Sub-Weights ──────────────────────────────────────────────
+# Used inside src/scoring/engagement_score.py
+
+engagement_scorer:
+  github_multiplier:      10.0   # GitHub activity score amplifier
+  apps_submitted_mult:    0.5    # Weight per application submitted
+  recency_decay: true            # Apply 1/(days+1) recency decay factor
+
+
+# ── Salary Score Parameters ───────────────────────────────────────────────────
+# Used inside src/scoring/salary_score.py
+
+salary_scorer:
+  within_budget_score:    1.0    # Full score if candidate is within JD salary range
+  overflow_penalty_per_lakh: 0.1 # Score deducted per 1L overflow above JD max
+
+
+# ── Location Score Parameters ─────────────────────────────────────────────────
+# Used inside src/scoring/location_score.py
+
+location_scorer:
+  exact_match_score:      1.0    # Full score for city-level match
+  relocation_bonus:       0.5    # Partial score if candidate is open to relocate
+  remote_ok_score:        0.8    # Score when JD allows remote and candidate is remote
+
+
+# ── Normalisation Settings ────────────────────────────────────────────────────
+# Applied in rank.py → _minmax_normalise() before composite weighting
+
+normalisation:
+  enabled: true           # Apply min-max normalisation to each dimension
+  clip_outliers: false    # Whether to clip values beyond 3 std-dev before normalise
+  outlier_std_threshold: 3.0
+
+
+# ── Fraud Penalty Multipliers ─────────────────────────────────────────────────
+# Applied in src/fraud_detection/fraud_penalty.py
+
+fraud_penalties:
+  honeypot_flag:        0.00   # Honeypot candidates are zeroed out completely
+  timeline_overlap:     0.50   # 50% score reduction for overlapping job timelines
+  skill_inconsistency:  0.75   # 25% reduction for claimed-vs-endorsed skill mismatch
+  experience_inflation: 0.60   # 40% reduction for inflated experience duration

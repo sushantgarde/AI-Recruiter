@@ -1,0 +1,245 @@
+# ============================================================================
+# configs/ranking_config.yaml
+# ============================================================================
+# Master configuration for the full ranking pipeline orchestration.
+#
+# Used by:
+#   - rank.py                              → RankConfig constructor
+#   - main.py                              → pipeline stage arguments
+#   - src/reranking/elo_ranker.py          → ELO base rating, K-factor
+#   - src/reranking/pairwise_ranker.py     → tournament match logic
+#   - src/reranking/topk_refinement.py     → normalisation bounds
+#   - src/reasoning/reasoning_builder.py   → verdict thresholds
+#   - src/reasoning/template_engine.py     → output format toggles
+#
+# All values here are the authoritative production defaults.
+# Override at runtime via CLI flags (--top-k, --no-rerank, etc.)
+# ============================================================================
+
+
+# ── Pipeline Scale Parameters ─────────────────────────────────────────────────
+# Controls the size of candidate pools at each stage of the pipeline.
+
+pipeline:
+  # Final number of ranked candidates in submission.json output
+  top_k: 100
+
+  # Number of candidates retrieved from FAISS vector index (Stage 4)
+  # Should be much larger than top_k to give ranking stages room to work
+  retrieval_top_k: 5000
+
+  # Number of top candidates sent into the pairwise ELO tournament (Stage R4)
+  # Lower = faster but less precise reranking; Higher = more accurate but O(n²) cost
+  rerank_top_k: 500
+
+  # Maximum candidates to process per batch during embedding generation
+  embedding_batch_size: 64
+
+  # Maximum candidates to process per batch during feature extraction
+  feature_batch_size: 256
+
+
+# ── Stage Toggle Flags ────────────────────────────────────────────────────────
+# Enable/disable expensive pipeline stages for faster iteration or ablation.
+
+stages:
+  # Stage 2: Text cleaning, skill/title/location/company normalisation
+  preprocessing_enabled: true
+
+  # Stage 3: JD parsing, skill extraction, seniority & industry detection
+  jd_understanding_enabled: true
+
+  # Stage 4: Embedding generation and FAISS retrieval
+  semantic_retrieval_enabled: true
+
+  # Stage R2: Fraud detection and score penalisation
+  fraud_detection_enabled: true
+
+  # Stage R4: Pairwise ELO tournament reranking
+  reranking_enabled: true
+
+  # Stage R6: Reasoning text generation per candidate
+  reasoning_enabled: true
+
+  # Apply min-max normalisation across all score dimensions before composite
+  score_normalisation_enabled: true
+
+
+# ── Semantic Retrieval Settings ───────────────────────────────────────────────
+# Controls the FAISS index construction and retrieval behaviour.
+
+semantic_retrieval:
+  # Embedding model used to encode candidates and JD
+  # Must match a sentence-transformers compatible model identifier
+  embedding_model: "all-MiniLM-L6-v2"
+
+  # FAISS index type
+  # flat  = exact search, high accuracy, slower on large pools
+  # ivf   = approximate search, faster on 50k+ pools
+  index_type: "flat"
+
+  # IVF-specific settings (only used when index_type = ivf)
+  ivf_nlist: 100        # Number of Voronoi cells
+  ivf_nprobe: 10        # Cells to search per query (higher = more accurate)
+
+  # Cosine similarity threshold — candidates below this are excluded pre-scoring
+  # Set to 0.0 to disable filtering
+  min_semantic_threshold: 0.0
+
+  # Whether to cache FAISS index to disk for repeated runs on the same dataset
+  cache_index: true
+  cache_path: "cache/faiss_index.bin"
+
+
+# ── ELO Reranking Settings ────────────────────────────────────────────────────
+# Parameters for the pairwise tournament in src/reranking/elo_ranker.py
+
+elo:
+  # Starting ELO rating for every candidate entering the tournament
+  # Standard chess ELO baseline is 1200
+  base_rating: 1200.0
+
+  # K-factor controls how much each match outcome moves the rating
+  # Higher K = more volatile (faster convergence but noisier)
+  # Lower K  = more stable (slower convergence, smoother rankings)
+  k_factor: 32.0
+
+  # ELO logistic scale divisor (standard = 400)
+  # Higher value = larger rating gaps required to produce decisive win probabilities
+  scale_divisor: 400.0
+
+  # Whether to randomise match order before processing
+  # Randomisation reduces ordering bias in sequential ELO updates
+  randomise_match_order: true
+  random_seed: 42
+
+  # Minimum matches a candidate must participate in to receive a valid ELO score
+  # Candidates below this threshold fall back to their composite score
+  min_matches_required: 1
+
+
+# ── Pairwise Match Decision Logic ────────────────────────────────────────────
+# Controls how winners are determined in pairwise_ranker.py
+
+pairwise:
+  # Primary decision factor: must-have skill overlap count
+  primary_factor: skill_overlap
+
+  # Tiebreaker when skill overlap is equal
+  tiebreaker: composite_score
+
+  # Whether to weight matches by score differential
+  # False = binary win/loss  |  True = weighted outcome (future implementation)
+  weighted_outcomes: false
+
+  # Must-have skills source — which JD profile key to read requirements from
+  must_have_source: "requirements.must_have"
+
+  # Fallback must-have list if JD parsing doesn't extract requirements
+  fallback_must_have_skills:
+    - python
+    - nlp
+    - llm
+    - rag
+
+
+# ── Score Refinement & Merging ────────────────────────────────────────────────
+# Controls how ELO scores are merged back into the full pool in rank.py
+
+score_merging:
+  # Blend ratio between ELO-refined score and original composite score
+  # 1.0 = pure ELO  |  0.0 = pure composite  |  0.5 = equal blend
+  elo_blend_ratio: 1.0
+
+  # Whether to apply a final sigmoid smoothing pass over merged scores
+  apply_sigmoid_smoothing: false
+  sigmoid_gain: 5.0    # Steepness of sigmoid curve (higher = sharper separation)
+
+
+# ── Reasoning Generation Settings ────────────────────────────────────────────
+# Controls output of reasoning_builder.py and template_engine.py
+
+reasoning:
+  # Score thresholds used to determine verdict strings in reasoning_builder.py
+  verdicts:
+    highly_qualified_threshold: 0.75   # composite >= this → "Highly qualified match"
+    qualified_threshold: 0.50          # composite >= this → "Good candidate match"
+    below_threshold: 0.50              # composite <  this → "Below target threshold"
+
+  # Recruitability score below which a low-availability warning is added
+  low_recruitability_threshold: 0.30
+
+  # Whether to include score breakdown numbers in the reasoning text
+  include_score_numbers: true
+
+  # Whether to include fraud flag details in the reasoning text
+  include_fraud_details: true
+
+  # Maximum length of the rendered reasoning string (chars)
+  # Set to 0 for unlimited
+  max_reasoning_length: 1000
+
+  # Reasoning output format
+  # "text"     → plain string (default, submission-compatible)
+  # "markdown" → formatted with headings and bullets
+  # "json"     → structured dict (for API consumers)
+  output_format: "text"
+
+
+# ── Output & Validation Settings ─────────────────────────────────────────────
+
+output:
+  # Required fields in every submission record (validated by submission_validator.py)
+  required_fields:
+    - rank
+    - candidate_id
+    - final_score
+    - reasoning
+
+  # Whether to include the full score_breakdown dict in output
+  include_score_breakdown: true
+
+  # Whether to include fraud_flags dict in output
+  include_fraud_flags: true
+
+  # Float precision for all score values in submission.json
+  score_precision: 6
+
+  # Sort order of final output
+  sort_by: final_score
+  sort_order: descending
+
+  # Output file encoding
+  encoding: "utf-8"
+  json_indent: 2
+
+
+# ── Logging & Debug Settings ──────────────────────────────────────────────────
+
+logging:
+  # Default log level: DEBUG | INFO | WARNING | ERROR | CRITICAL
+  level: INFO
+
+  # Whether to write logs to file in addition to stdout
+  log_to_file: true
+  log_file_path: "logs/pipeline.log"
+
+  # Log rotation settings
+  max_log_size_mb: 50
+  backup_count: 3
+
+  # Whether to emit timing breakdowns per pipeline stage
+  emit_stage_timings: true
+
+  # Whether to log individual candidate scores during ranking (very verbose)
+  verbose_scoring: false
+
+
+# ── Reproducibility ───────────────────────────────────────────────────────────
+
+reproducibility:
+  # Global random seed for all stochastic components
+  global_seed: 42
+
+  # Whether to set deterministic mode in PyTorch (slight performance cost)
+  torch_deterministic: false

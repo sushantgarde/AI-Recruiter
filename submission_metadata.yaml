@@ -1,0 +1,301 @@
+# ============================================================================
+# submission_metadata.yaml
+# ============================================================================
+# Competition submission manifest for the AI Recruiter challenge.
+#
+# This file is read by the challenge evaluation platform to identify the
+# submission, understand the pipeline approach, and verify reproducibility.
+#
+# Keep this file updated on every submission — version and timestamp must
+# match the corresponding submission.json in data/output/.
+# ============================================================================
+
+
+# ── Submission Identity ───────────────────────────────────────────────────────
+
+submission:
+  name: "AI Recruiter — Multi-Stage Candidate Ranking Pipeline"
+  version: "1.0.0"
+  submission_id: "ai-recruiter-v1-submission"
+  track: "candidate-ranking"
+
+  # Timestamp of this submission (ISO 8601)
+  submitted_at: "2026-06-25T00:00:00Z"
+
+  # Output file this metadata describes
+  output_file: "data/output/submission.json"
+
+  # Entry point to reproduce this exact submission
+  reproduce_command: "python generate_submission.py"
+
+
+# ── Team / Author ─────────────────────────────────────────────────────────────
+
+team:
+  name: "AI Recruiter Team"
+  members:
+    - name: "Lead Engineer"
+      role: "Pipeline Architecture & Ranking Engine"
+    - name: "ML Engineer"
+      role: "Embeddings, Feature Extraction & Scoring"
+    - name: "Data Engineer"
+      role: "Ingestion, Preprocessing & Validation"
+  contact_email: "team@ai-recruiter.dev"
+  github_repo: "https://github.com/ai-recruiter/pipeline"
+
+
+# ── Pipeline Architecture Summary ────────────────────────────────────────────
+
+pipeline:
+  name: "Multi-Stage AI Candidate Ranking Engine"
+  description: >
+    A 10-stage end-to-end pipeline that ingests raw candidate profiles (JSONL),
+    preprocesses and normalizes text fields, parses and understands the job
+    description, generates semantic embeddings for retrieval, extracts 8
+    feature dimensions per candidate, runs a composite weighted scorer,
+    applies fraud detection with score penalties, executes a pairwise ELO
+    tournament for reranking, and generates human-readable reasoning per result.
+
+  stages:
+    - id: 1
+      name: "Ingestion"
+      description: "Streaming JSONL candidate loading with schema validation"
+      module: "src/ingestion/"
+
+    - id: 2
+      name: "Preprocessing"
+      description: "Text cleaning, skill/title/location/company normalisation"
+      module: "src/preprocessing/"
+
+    - id: 3
+      name: "JD Understanding"
+      description: "Job description parsing, skill extraction, seniority & industry detection"
+      module: "src/jd_understanding/"
+
+    - id: 4
+      name: "Semantic Embedding & Retrieval"
+      description: "Sentence-transformer embeddings + FAISS top-K retrieval"
+      module: "src/embeddings/"
+
+    - id: 5
+      name: "Feature Extraction"
+      description: "8-dimensional feature extraction: skill, experience, education, activity, recruiter signal, salary, location, graph"
+      module: "src/features/"
+
+    - id: 6
+      name: "Composite Scoring"
+      description: "Weighted combination of 8 score dimensions with min-max normalisation"
+      module: "src/scoring/"
+
+    - id: 7
+      name: "Fraud Detection"
+      description: "4 fraud rule families: honeypot, timeline, skill consistency, experience integrity"
+      module: "src/fraud_detection/"
+
+    - id: 8
+      name: "Pairwise ELO Reranking"
+      description: "All-pairs tournament with ELO rating updates on top-500 pool"
+      module: "src/reranking/"
+
+    - id: 9
+      name: "Final Scoring & Top-K Selection"
+      description: "Score merging, final ranking, top-100 selection"
+      module: "src/scoring/final_score.py"
+
+    - id: 10
+      name: "Reasoning & Output"
+      description: "Evidence extraction, reasoning text generation, submission validation"
+      module: "src/reasoning/"
+
+
+# ── Scoring Architecture ──────────────────────────────────────────────────────
+
+scoring:
+  dimensions:
+    - name: semantic
+      weight: 0.25
+      description: "Cosine similarity between candidate and JD sentence embeddings"
+
+    - name: skill
+      weight: 0.20
+      description: "JD skill coverage ratio + endorsements + skill duration depth"
+
+    - name: career
+      weight: 0.15
+      description: "Total years experience + job stability index"
+
+    - name: recruitability
+      weight: 0.15
+      description: "Open-to-work flag + response rate + notice period"
+
+    - name: market
+      weight: 0.10
+      description: "Profile views, search appearances, recruiter saves"
+
+    - name: engagement
+      weight: 0.05
+      description: "Platform activity: posts, GitHub score, recency"
+
+    - name: salary
+      weight: 0.05
+      description: "Budget compliance — penalises salary overflow"
+
+    - name: location
+      weight: 0.05
+      description: "Geographic match with JD location or relocation willingness"
+
+  normalisation: "min-max per dimension before weighted sum"
+  reranking: "pairwise ELO tournament (K=32, base=1200) on top-500 pool"
+
+
+# ── Model & Library Details ───────────────────────────────────────────────────
+
+models:
+  embedding_model:
+    name: "all-MiniLM-L6-v2"
+    provider: "sentence-transformers"
+    type: "bi-encoder"
+    dimensions: 384
+    usage: "Candidate and JD semantic embedding generation"
+
+  retrieval_index:
+    type: "FAISS FlatIP"
+    metric: "inner-product (cosine after normalisation)"
+    usage: "Top-K candidate retrieval from embedding space"
+
+  reranker:
+    type: "Pairwise ELO Tournament"
+    algorithm: "Bradley-Terry via ELO rating updates"
+    usage: "Fine-grained ordering of top-500 candidates"
+
+
+# ── Dependencies ──────────────────────────────────────────────────────────────
+
+dependencies:
+  python_version: ">=3.10"
+  key_packages:
+    - name: sentence-transformers
+      version: ">=2.2.2"
+      purpose: "Embedding model loading and inference"
+
+    - name: faiss-cpu
+      version: ">=1.7.4"
+      purpose: "High-speed approximate nearest-neighbour retrieval"
+
+    - name: torch
+      version: ">=2.0.0"
+      purpose: "Deep learning backend for transformers"
+
+    - name: transformers
+      version: ">=4.30.0"
+      purpose: "HuggingFace model hub access"
+
+    - name: numpy
+      version: ">=1.24.0"
+      purpose: "Numerical array operations"
+
+    - name: pandas
+      version: ">=2.0.0"
+      purpose: "Structured data processing"
+
+    - name: networkx
+      version: ">=3.0"
+      purpose: "Candidate graph feature extraction"
+
+    - name: pyyaml
+      version: ">=6.0"
+      purpose: "Config file loading"
+
+    - name: loguru
+      version: ">=0.7.0"
+      purpose: "Structured pipeline logging"
+
+  install_command: "pip install -r requirements.txt"
+
+
+# ── Reproducibility ───────────────────────────────────────────────────────────
+
+reproducibility:
+  random_seed: 42
+  deterministic: true
+  hardware_requirements:
+    min_ram_gb: 8
+    recommended_ram_gb: 16
+    gpu_required: false
+    gpu_recommended: false
+    cpu_cores_recommended: 4
+
+  estimated_runtime:
+    small_pool_100_candidates: "< 10 seconds"
+    medium_pool_5000_candidates: "30–90 seconds"
+    large_pool_100000_candidates: "5–15 minutes"
+
+
+# ── Output Schema ─────────────────────────────────────────────────────────────
+
+output_schema:
+  format: "JSON array"
+  encoding: "UTF-8"
+  max_records: 100
+  required_fields:
+    - field: rank
+      type: integer
+      description: "1-based rank position"
+
+    - field: candidate_id
+      type: string
+      description: "Unique candidate identifier from input JSONL"
+
+    - field: name
+      type: string
+      description: "Candidate full name"
+
+    - field: final_score
+      type: float
+      description: "Composite ranking score in range [0, 1]"
+
+    - field: score_breakdown
+      type: object
+      description: "Per-dimension score values and fraud flags"
+
+    - field: reasoning
+      type: string
+      description: "Human-readable explanation of ranking decision"
+
+  example_record:
+    rank: 1
+    candidate_id: "cand_0000004"
+    name: "Sneha Kulkarni"
+    final_score: 0.923456
+    score_breakdown:
+      semantic: 0.95
+      skill: 0.88
+      career: 0.91
+      recruitability: 0.97
+      market: 0.72
+      engagement: 0.65
+      salary: 1.00
+      location: 1.00
+      fraud_flags:
+        honeypot: false
+        timeline: false
+        skill: false
+        experience: false
+    reasoning: >
+      Highly qualified match showing strong skill alignment and high reachability.
+      Technical skill match ratio at 100.0%. Sourcing response probability at 97.0%.
+
+
+# ── Changelog ────────────────────────────────────────────────────────────────
+
+changelog:
+  - version: "1.0.0"
+    date: "2026-06-25"
+    changes:
+      - "Initial competition submission"
+      - "10-stage pipeline with full fraud detection"
+      - "Pairwise ELO reranking on top-500 pool"
+      - "8-dimension composite scoring with min-max normalisation"
+      - "Human-readable reasoning per ranked candidate"
+      - "Frontend web UI for candidate management and live search"
+      - "3 Jupyter notebooks for analysis, feature engineering and experiments"

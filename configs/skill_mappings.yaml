@@ -1,0 +1,395 @@
+# ============================================================================
+# configs/skill_mappings.yaml
+# ============================================================================
+# Canonical skill vocabulary for the AI Recruiter pipeline.
+#
+# Used by:
+#   - src/preprocessing/skill_normalizer.py  → synonym collapsing
+#   - src/jd_understanding/skill_extractor.py → skill extraction & grouping
+#   - src/features/skill_features.py         → match ratio computation
+#
+# Structure:
+#   canonical_name:
+#     aliases: [list of raw variations to map → canonical_name]
+#     category: skill domain bucket
+#     related:  [skills that count as partial matches]
+#     weight:   relative importance multiplier within its category (1.0 = baseline)
+# ============================================================================
+
+
+# ── Core Programming Languages ────────────────────────────────────────────────
+
+python:
+  aliases: [py, python3, python2, "python 3", "python 2", cpython, ipython]
+  category: language
+  related: [jupyter, ipython, anaconda]
+  weight: 1.0
+
+java:
+  aliases: [java8, java11, java17, "core java", jvm]
+  category: language
+  related: [spring, maven, gradle]
+  weight: 0.8
+
+javascript:
+  aliases: [js, es6, es2015, ecmascript, "node js", nodejs, "node.js"]
+  category: language
+  related: [typescript, react, vue, angular]
+  weight: 0.7
+
+typescript:
+  aliases: [ts, "type script"]
+  category: language
+  related: [javascript, react, angular]
+  weight: 0.7
+
+scala:
+  aliases: [scala2, scala3]
+  category: language
+  related: [spark, akka, play]
+  weight: 0.7
+
+go:
+  aliases: [golang, "go lang"]
+  category: language
+  related: [grpc, docker]
+  weight: 0.6
+
+rust:
+  aliases: [rustlang, "rust lang"]
+  category: language
+  related: []
+  weight: 0.5
+
+r:
+  aliases: [rlang, "r language", "r programming"]
+  category: language
+  related: [ggplot2, tidyverse, dplyr]
+  weight: 0.5
+
+
+# ── Machine Learning & AI ─────────────────────────────────────────────────────
+
+machine_learning:
+  aliases: [ml, "machine learning", "ml engineering", "applied ml"]
+  category: ml_core
+  related: [deep_learning, sklearn, python]
+  weight: 1.0
+
+deep_learning:
+  aliases: [dl, "deep learning", neural_networks, "neural nets", ann, cnn, rnn]
+  category: ml_core
+  related: [pytorch, tensorflow, keras]
+  weight: 1.0
+
+nlp:
+  aliases: ["natural language processing", "natural-language-processing", "text analytics",
+            "text mining", "computational linguistics", nlu, nli, "language understanding"]
+  category: nlp
+  related: [llm, transformers, bert, spacy, nltk]
+  weight: 1.0
+
+llm:
+  aliases: [llms, "large language model", "large language models", "large-language-model",
+            "foundation model", "foundation models", "generative ai", genai, "gen ai",
+            gpt, "gpt-4", gpt4, chatgpt, "claude ai", gemini, llama, mistral, falcon]
+  category: nlp
+  related: [nlp, rag, transformers, prompt_engineering]
+  weight: 1.0
+
+rag:
+  aliases: ["retrieval augmented generation", "retrieval-augmented generation",
+            "retrieval augmented", "rag pipeline", "rag system", "rag architecture"]
+  category: nlp
+  related: [llm, vector_databases, faiss, langchain, semantic_search]
+  weight: 1.0
+
+transformers:
+  aliases: [transformer, "transformer models", "transformer architecture",
+            huggingface, "hugging face", "hf transformers"]
+  category: nlp
+  related: [bert, gpt, llm, nlp, pytorch]
+  weight: 0.9
+
+bert:
+  aliases: [bert-base, roberta, "roberta-base", distilbert, albert, xlnet, deberta,
+            electra, "sentence-bert", sbert]
+  category: nlp
+  related: [transformers, nlp, embeddings]
+  weight: 0.8
+
+prompt_engineering:
+  aliases: ["prompt design", "prompt tuning", "few-shot prompting", "chain-of-thought",
+            cot, "in-context learning", icl]
+  category: nlp
+  related: [llm, rag]
+  weight: 0.7
+
+rlhf:
+  aliases: ["reinforcement learning from human feedback", "reinforcement learning human feedback",
+            dpo, "direct preference optimization", "instruction tuning", "fine tuning", finetuning]
+  category: nlp
+  related: [llm, pytorch, transformers]
+  weight: 0.8
+
+embeddings:
+  aliases: [word_embeddings, "word embeddings", word2vec, fasttext, glove,
+            "sentence embeddings", "text embeddings", "vector embeddings"]
+  category: nlp
+  related: [nlp, semantic_search, faiss, transformers]
+  weight: 0.8
+
+semantic_search:
+  aliases: ["semantic similarity", "dense retrieval", "bi-encoder", "cross-encoder",
+            "approximate nearest neighbour", ann_search]
+  category: nlp
+  related: [embeddings, faiss, rag, elasticsearch]
+  weight: 0.8
+
+spacy:
+  aliases: [spacy3, "spacy nlp"]
+  category: nlp
+  related: [nlp, ner, python]
+  weight: 0.6
+
+nltk:
+  aliases: ["natural language toolkit"]
+  category: nlp
+  related: [nlp, python]
+  weight: 0.5
+
+
+# ── ML Frameworks ─────────────────────────────────────────────────────────────
+
+pytorch:
+  aliases: [torch, "py torch", "pytorch lightning", lightning]
+  category: ml_framework
+  related: [deep_learning, transformers, python]
+  weight: 1.0
+
+tensorflow:
+  aliases: [tf, "tensor flow", tensorflow2, "tf2", tf2]
+  category: ml_framework
+  related: [keras, deep_learning, python]
+  weight: 0.9
+
+keras:
+  aliases: ["tf.keras", "tensorflow keras"]
+  category: ml_framework
+  related: [tensorflow, deep_learning]
+  weight: 0.7
+
+sklearn:
+  aliases: [scikit_learn, "scikit-learn", scikit, "sklearn pipeline"]
+  category: ml_framework
+  related: [machine_learning, python, numpy, pandas]
+  weight: 0.8
+
+xgboost:
+  aliases: [xgb, "xg boost", lightgbm, lgbm, catboost]
+  category: ml_framework
+  related: [machine_learning, sklearn]
+  weight: 0.6
+
+langchain:
+  aliases: ["lang chain", "langchain framework", lcel]
+  category: llm_tooling
+  related: [llm, rag, python]
+  weight: 0.8
+
+llamaindex:
+  aliases: ["llama index", "llama_index", gpt_index]
+  category: llm_tooling
+  related: [llm, rag, python]
+  weight: 0.7
+
+openai_api:
+  aliases: ["openai", "open ai", "openai sdk", "chatgpt api", "gpt api"]
+  category: llm_tooling
+  related: [llm, python]
+  weight: 0.7
+
+
+# ── Vector Databases ──────────────────────────────────────────────────────────
+
+vector_databases:
+  aliases: ["vector db", vectordb, "vector store", "vector database"]
+  category: vector_db
+  related: [faiss, pinecone, weaviate, chroma, rag, embeddings]
+  weight: 0.9
+
+faiss:
+  aliases: ["facebook ai similarity search", "faiss-cpu", "faiss-gpu"]
+  category: vector_db
+  related: [vector_databases, embeddings, rag]
+  weight: 0.8
+
+pinecone:
+  aliases: ["pinecone.io", "pinecone db"]
+  category: vector_db
+  related: [vector_databases, rag]
+  weight: 0.7
+
+weaviate:
+  aliases: ["weaviate db"]
+  category: vector_db
+  related: [vector_databases, rag]
+  weight: 0.7
+
+chroma:
+  aliases: [chromadb, "chroma db"]
+  category: vector_db
+  related: [vector_databases, rag]
+  weight: 0.6
+
+elasticsearch:
+  aliases: [elastic, "elastic search", opensearch, "open search", solr]
+  category: vector_db
+  related: [semantic_search, nlp, rag]
+  weight: 0.7
+
+
+# ── Data Engineering ──────────────────────────────────────────────────────────
+
+sql:
+  aliases: [mysql, postgresql, postgres, sqlite, "sql server", "t-sql", plsql, oracle_sql]
+  category: data_engineering
+  related: [python, pandas, data_engineering]
+  weight: 0.7
+
+pandas:
+  aliases: [pd, "pandas dataframe", "data wrangling"]
+  category: data_engineering
+  related: [python, numpy, sklearn]
+  weight: 0.7
+
+numpy:
+  aliases: [np, "numerical python"]
+  category: data_engineering
+  related: [python, pandas, scipy]
+  weight: 0.6
+
+spark:
+  aliases: ["apache spark", pyspark, "spark streaming", "spark ml"]
+  category: data_engineering
+  related: [python, scala, kafka, hadoop]
+  weight: 0.7
+
+kafka:
+  aliases: ["apache kafka", "kafka streaming", "event streaming"]
+  category: data_engineering
+  related: [spark, data_engineering]
+  weight: 0.6
+
+
+# ── MLOps & Infrastructure ────────────────────────────────────────────────────
+
+mlops:
+  aliases: ["ml ops", "ml operations", "ml platform", "ml infrastructure"]
+  category: mlops
+  related: [docker, kubernetes, mlflow, aws, gcp]
+  weight: 0.8
+
+docker:
+  aliases: [dockerfile, "docker compose", "docker-compose", containerization]
+  category: mlops
+  related: [kubernetes, mlops]
+  weight: 0.7
+
+kubernetes:
+  aliases: [k8s, kubectl, helm, "kube", k8]
+  category: mlops
+  related: [docker, mlops, aws]
+  weight: 0.7
+
+mlflow:
+  aliases: ["ml flow", "mlflow tracking"]
+  category: mlops
+  related: [mlops, python]
+  weight: 0.6
+
+aws:
+  aliases: ["amazon web services", s3, ec2, sagemaker, "aws sagemaker", lambda, "aws lambda",
+            "aws cloud", "amazon aws"]
+  category: cloud
+  related: [mlops, docker, kubernetes]
+  weight: 0.7
+
+gcp:
+  aliases: ["google cloud", "google cloud platform", "google cloud gcp", bigquery, vertexai,
+            "vertex ai", "gcp cloud"]
+  category: cloud
+  related: [mlops, docker]
+  weight: 0.7
+
+azure:
+  aliases: ["microsoft azure", "azure cloud", "azure ml", "azureml"]
+  category: cloud
+  related: [mlops, docker]
+  weight: 0.6
+
+
+# ── Knowledge Graphs ──────────────────────────────────────────────────────────
+
+knowledge_graphs:
+  aliases: ["knowledge graph", kg, "knowledge base", ontology, neo4j,
+            "graph database", graphdb, "rdf graph", sparql]
+  category: knowledge_representation
+  related: [nlp, rag, python]
+  weight: 0.6
+
+
+# ── Skill Category Buckets ────────────────────────────────────────────────────
+# Used by feature extraction to group and score skill breadth vs. depth.
+
+categories:
+  - language
+  - ml_core
+  - nlp
+  - ml_framework
+  - llm_tooling
+  - vector_db
+  - data_engineering
+  - mlops
+  - cloud
+  - knowledge_representation
+
+
+# ── JD Extraction Stopwords ───────────────────────────────────────────────────
+# Tokens filtered OUT during JD skill extraction (extends code-level STOPWORDS_FILTER)
+
+jd_stopwords:
+  - the
+  - and
+  - with
+  - for
+  - our
+  - you
+  - will
+  - have
+  - must
+  - role
+  - team
+  - work
+  - using
+  - build
+  - strong
+  - knowledge
+  - experience
+  - years
+  - required
+  - preferred
+  - skills
+  - ability
+  - including
+  - also
+  - are
+  - more
+  - least
+  - plus
+  - based
+  - good
+  - great
+  - new
+  - your
+  - any

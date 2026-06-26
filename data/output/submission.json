@@ -1,0 +1,3202 @@
+[
+    {
+        "rank": 1,
+        "candidate_id": "CAND_0074361",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 1.0,
+        "score_breakdown": {
+            "semantic": 0.952221,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.781818,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #1 | Unknown () scored a final semantic fit rating of 1.0000. "
+    },
+    {
+        "rank": 2,
+        "candidate_id": "CAND_0005142",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.999261,
+        "score_breakdown": {
+            "semantic": 0.693434,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.880519,
+            "market": 0.0,
+            "engagement": 0.575314,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #2 | Unknown () scored a final semantic fit rating of 0.9993. "
+    },
+    {
+        "rank": 3,
+        "candidate_id": "CAND_0000091",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.998537,
+        "score_breakdown": {
+            "semantic": 1.0,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.285714,
+            "market": 0.0,
+            "engagement": 0.587866,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #3 | Unknown () scored a final semantic fit rating of 0.9985. "
+    },
+    {
+        "rank": 4,
+        "candidate_id": "CAND_0087394",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.997826,
+        "score_breakdown": {
+            "semantic": 0.730895,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.711688,
+            "market": 0.0,
+            "engagement": 0.456067,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #4 | Unknown () scored a final semantic fit rating of 0.9978. "
+    },
+    {
+        "rank": 5,
+        "candidate_id": "CAND_0029787",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.997127,
+        "score_breakdown": {
+            "semantic": 0.762921,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.685714,
+            "market": 0.0,
+            "engagement": 0.351464,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #5 | Unknown () scored a final semantic fit rating of 0.9971. "
+    },
+    {
+        "rank": 6,
+        "candidate_id": "CAND_0070639",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.996438,
+        "score_breakdown": {
+            "semantic": 0.85677,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.625974,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #6 | Unknown () scored a final semantic fit rating of 0.9964. "
+    },
+    {
+        "rank": 7,
+        "candidate_id": "CAND_0028121",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.995758,
+        "score_breakdown": {
+            "semantic": 0.602994,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.844156,
+            "market": 0.0,
+            "engagement": 0.611925,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #7 | Unknown () scored a final semantic fit rating of 0.9958. "
+    },
+    {
+        "rank": 8,
+        "candidate_id": "CAND_0038358",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.995086,
+        "score_breakdown": {
+            "semantic": 0.727093,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.833766,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #8 | Unknown () scored a final semantic fit rating of 0.9951. "
+    },
+    {
+        "rank": 9,
+        "candidate_id": "CAND_0061604",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.99442,
+        "score_breakdown": {
+            "semantic": 0.686834,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.745455,
+            "market": 0.0,
+            "engagement": 0.435146,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #9 | Unknown () scored a final semantic fit rating of 0.9944. "
+    },
+    {
+        "rank": 10,
+        "candidate_id": "CAND_0049049",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.993762,
+        "score_breakdown": {
+            "semantic": 0.723195,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.688312,
+            "market": 0.0,
+            "engagement": 0.34205,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #10 | Unknown () scored a final semantic fit rating of 0.9938. "
+    },
+    {
+        "rank": 11,
+        "candidate_id": "CAND_0055551",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.993108,
+        "score_breakdown": {
+            "semantic": 0.679933,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.719481,
+            "market": 0.0,
+            "engagement": 0.393305,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #11 | Unknown () scored a final semantic fit rating of 0.9931. "
+    },
+    {
+        "rank": 12,
+        "candidate_id": "CAND_0040636",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.99246,
+        "score_breakdown": {
+            "semantic": 0.788174,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.477922,
+            "market": 0.0,
+            "engagement": 0.575314,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #12 | Unknown () scored a final semantic fit rating of 0.9925. "
+    },
+    {
+        "rank": 13,
+        "candidate_id": "CAND_0049163",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.991817,
+        "score_breakdown": {
+            "semantic": 0.636282,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.755844,
+            "market": 0.0,
+            "engagement": 0.5,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #13 | Unknown () scored a final semantic fit rating of 0.9918. "
+    },
+    {
+        "rank": 14,
+        "candidate_id": "CAND_0012850",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.991177,
+        "score_breakdown": {
+            "semantic": 0.734647,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.750649,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #14 | Unknown () scored a final semantic fit rating of 0.9912. "
+    },
+    {
+        "rank": 15,
+        "candidate_id": "CAND_0050876",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.990542,
+        "score_breakdown": {
+            "semantic": 0.506301,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.825974,
+            "market": 0.0,
+            "engagement": 0.911088,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #15 | Unknown () scored a final semantic fit rating of 0.9905. "
+    },
+    {
+        "rank": 16,
+        "candidate_id": "CAND_0044032",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.989909,
+        "score_breakdown": {
+            "semantic": 0.598064,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.8,
+            "market": 0.0,
+            "engagement": 0.527197,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #16 | Unknown () scored a final semantic fit rating of 0.9899. "
+    },
+    {
+        "rank": 17,
+        "candidate_id": "CAND_0014063",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.98928,
+        "score_breakdown": {
+            "semantic": 0.586736,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.690909,
+            "market": 0.0,
+            "engagement": 0.864017,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #17 | Unknown () scored a final semantic fit rating of 0.9893. "
+    },
+    {
+        "rank": 18,
+        "candidate_id": "CAND_0005826",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.988654,
+        "score_breakdown": {
+            "semantic": 0.665242,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.67013,
+            "market": 0.0,
+            "engagement": 0.466527,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #18 | Unknown () scored a final semantic fit rating of 0.9887. "
+    },
+    {
+        "rank": 19,
+        "candidate_id": "CAND_0024219",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.98803,
+        "score_breakdown": {
+            "semantic": 0.64338,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.784416,
+            "market": 0.0,
+            "engagement": 0.221757,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #19 | Unknown () scored a final semantic fit rating of 0.9880. "
+    },
+    {
+        "rank": 20,
+        "candidate_id": "CAND_0033752",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.987409,
+        "score_breakdown": {
+            "semantic": 0.568777,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.727273,
+            "market": 0.0,
+            "engagement": 0.764644,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #20 | Unknown () scored a final semantic fit rating of 0.9874. "
+    },
+    {
+        "rank": 21,
+        "candidate_id": "CAND_0015823",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.986789,
+        "score_breakdown": {
+            "semantic": 0.708464,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.745455,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #21 | Unknown () scored a final semantic fit rating of 0.9868. "
+    },
+    {
+        "rank": 22,
+        "candidate_id": "CAND_0060823",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.986172,
+        "score_breakdown": {
+            "semantic": 0.585056,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.807792,
+            "market": 0.0,
+            "engagement": 0.410042,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #22 | Unknown () scored a final semantic fit rating of 0.9862. "
+    },
+    {
+        "rank": 23,
+        "candidate_id": "CAND_0067609",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.985557,
+        "score_breakdown": {
+            "semantic": 0.629195,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.753247,
+            "market": 0.0,
+            "engagement": 0.328452,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #23 | Unknown () scored a final semantic fit rating of 0.9856. "
+    },
+    {
+        "rank": 24,
+        "candidate_id": "CAND_0028316",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.984943,
+        "score_breakdown": {
+            "semantic": 0.614589,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.675325,
+            "market": 0.0,
+            "engagement": 0.605649,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #24 | Unknown () scored a final semantic fit rating of 0.9849. "
+    },
+    {
+        "rank": 25,
+        "candidate_id": "CAND_0046353",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.98433,
+        "score_breakdown": {
+            "semantic": 0.491388,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.81039,
+            "market": 0.0,
+            "engagement": 0.812762,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #25 | Unknown () scored a final semantic fit rating of 0.9843. "
+    },
+    {
+        "rank": 26,
+        "candidate_id": "CAND_0010241",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.983719,
+        "score_breakdown": {
+            "semantic": 0.583903,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.714286,
+            "market": 0.0,
+            "engagement": 0.631799,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #26 | Unknown () scored a final semantic fit rating of 0.9837. "
+    },
+    {
+        "rank": 27,
+        "candidate_id": "CAND_0076453",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.983109,
+        "score_breakdown": {
+            "semantic": 0.501415,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.872727,
+            "market": 0.0,
+            "engagement": 0.561715,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #27 | Unknown () scored a final semantic fit rating of 0.9831. "
+    },
+    {
+        "rank": 28,
+        "candidate_id": "CAND_0071819",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.9825,
+        "score_breakdown": {
+            "semantic": 0.640024,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.828571,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #28 | Unknown () scored a final semantic fit rating of 0.9825. "
+    },
+    {
+        "rank": 29,
+        "candidate_id": "CAND_0002612",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.981893,
+        "score_breakdown": {
+            "semantic": 0.539405,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.735065,
+            "market": 0.0,
+            "engagement": 0.779289,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #29 | Unknown () scored a final semantic fit rating of 0.9819. "
+    },
+    {
+        "rank": 30,
+        "candidate_id": "CAND_0022523",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.981286,
+        "score_breakdown": {
+            "semantic": 0.539876,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.851948,
+            "market": 0.0,
+            "engagement": 0.424686,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #30 | Unknown () scored a final semantic fit rating of 0.9813. "
+    },
+    {
+        "rank": 31,
+        "candidate_id": "CAND_0086271",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.980679,
+        "score_breakdown": {
+            "semantic": 0.788985,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.561039,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #31 | Unknown () scored a final semantic fit rating of 0.9807. "
+    },
+    {
+        "rank": 32,
+        "candidate_id": "CAND_0046011",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.980074,
+        "score_breakdown": {
+            "semantic": 0.698502,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.680519,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #32 | Unknown () scored a final semantic fit rating of 0.9801. "
+    },
+    {
+        "rank": 33,
+        "candidate_id": "CAND_0086080",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.979469,
+        "score_breakdown": {
+            "semantic": 0.935915,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.277922,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #33 | Unknown () scored a final semantic fit rating of 0.9795. "
+    },
+    {
+        "rank": 34,
+        "candidate_id": "CAND_0075775",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.978864,
+        "score_breakdown": {
+            "semantic": 0.698822,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.667532,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #34 | Unknown () scored a final semantic fit rating of 0.9789. "
+    },
+    {
+        "rank": 35,
+        "candidate_id": "CAND_0047500",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.97826,
+        "score_breakdown": {
+            "semantic": 0.855331,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.397403,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #35 | Unknown () scored a final semantic fit rating of 0.9783. "
+    },
+    {
+        "rank": 36,
+        "candidate_id": "CAND_0065917",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.977657,
+        "score_breakdown": {
+            "semantic": 0.563358,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.880519,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #36 | Unknown () scored a final semantic fit rating of 0.9777. "
+    },
+    {
+        "rank": 37,
+        "candidate_id": "CAND_0056349",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.977053,
+        "score_breakdown": {
+            "semantic": 0.734923,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.392208,
+            "market": 0.0,
+            "engagement": 0.587866,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #37 | Unknown () scored a final semantic fit rating of 0.9771. "
+    },
+    {
+        "rank": 38,
+        "candidate_id": "CAND_0047842",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.97645,
+        "score_breakdown": {
+            "semantic": 0.58795,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.828571,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #38 | Unknown () scored a final semantic fit rating of 0.9765. "
+    },
+    {
+        "rank": 39,
+        "candidate_id": "CAND_0080448",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.975847,
+        "score_breakdown": {
+            "semantic": 0.551463,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.779221,
+            "market": 0.0,
+            "engagement": 0.32113,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #39 | Unknown () scored a final semantic fit rating of 0.9758. "
+    },
+    {
+        "rank": 40,
+        "candidate_id": "CAND_0059190",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.975244,
+        "score_breakdown": {
+            "semantic": 0.61534,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.592208,
+            "market": 0.0,
+            "engagement": 0.554393,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #40 | Unknown () scored a final semantic fit rating of 0.9752. "
+    },
+    {
+        "rank": 41,
+        "candidate_id": "CAND_0013448",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.974641,
+        "score_breakdown": {
+            "semantic": 0.64638,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.509091,
+            "market": 0.0,
+            "engagement": 0.631799,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #41 | Unknown () scored a final semantic fit rating of 0.9746. "
+    },
+    {
+        "rank": 42,
+        "candidate_id": "CAND_0078400",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.974038,
+        "score_breakdown": {
+            "semantic": 0.617988,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.766234,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #42 | Unknown () scored a final semantic fit rating of 0.9740. "
+    },
+    {
+        "rank": 43,
+        "candidate_id": "CAND_0084830",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.973435,
+        "score_breakdown": {
+            "semantic": 0.558996,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.685714,
+            "market": 0.0,
+            "engagement": 0.535565,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #43 | Unknown () scored a final semantic fit rating of 0.9734. "
+    },
+    {
+        "rank": 44,
+        "candidate_id": "CAND_0066555",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.972832,
+        "score_breakdown": {
+            "semantic": 0.775461,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.501299,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #44 | Unknown () scored a final semantic fit rating of 0.9728. "
+    },
+    {
+        "rank": 45,
+        "candidate_id": "CAND_0010233",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.972229,
+        "score_breakdown": {
+            "semantic": 0.810277,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.412987,
+            "market": 0.0,
+            "engagement": 0.08682,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #45 | Unknown () scored a final semantic fit rating of 0.9722. "
+    },
+    {
+        "rank": 46,
+        "candidate_id": "CAND_0033871",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.971625,
+        "score_breakdown": {
+            "semantic": 0.64292,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.709091,
+            "market": 0.0,
+            "engagement": 0.029289,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #46 | Unknown () scored a final semantic fit rating of 0.9716. "
+    },
+    {
+        "rank": 47,
+        "candidate_id": "CAND_0009074",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.971021,
+        "score_breakdown": {
+            "semantic": 0.6402,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.509091,
+            "market": 0.0,
+            "engagement": 0.642259,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #47 | Unknown () scored a final semantic fit rating of 0.9710. "
+    },
+    {
+        "rank": 48,
+        "candidate_id": "CAND_0038631",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.970417,
+        "score_breakdown": {
+            "semantic": 0.60231,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.781818,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #48 | Unknown () scored a final semantic fit rating of 0.9704. "
+    },
+    {
+        "rank": 49,
+        "candidate_id": "CAND_0069970",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.969812,
+        "score_breakdown": {
+            "semantic": 0.653401,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.693506,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #49 | Unknown () scored a final semantic fit rating of 0.9698. "
+    },
+    {
+        "rank": 50,
+        "candidate_id": "CAND_0068513",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.969207,
+        "score_breakdown": {
+            "semantic": 0.501459,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.916883,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #50 | Unknown () scored a final semantic fit rating of 0.9692. "
+    },
+    {
+        "rank": 51,
+        "candidate_id": "CAND_0096079",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.968602,
+        "score_breakdown": {
+            "semantic": 0.702606,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.576623,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #51 | Unknown () scored a final semantic fit rating of 0.9686. "
+    },
+    {
+        "rank": 52,
+        "candidate_id": "CAND_0055173",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.967996,
+        "score_breakdown": {
+            "semantic": 0.49048,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.74026,
+            "market": 0.0,
+            "engagement": 0.539749,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #52 | Unknown () scored a final semantic fit rating of 0.9680. "
+    },
+    {
+        "rank": 53,
+        "candidate_id": "CAND_0005311",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.96739,
+        "score_breakdown": {
+            "semantic": 0.714562,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.296104,
+            "market": 0.0,
+            "engagement": 0.74477,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #53 | Unknown () scored a final semantic fit rating of 0.9674. "
+    },
+    {
+        "rank": 54,
+        "candidate_id": "CAND_0029822",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.966783,
+        "score_breakdown": {
+            "semantic": 0.59504,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.737662,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #54 | Unknown () scored a final semantic fit rating of 0.9668. "
+    },
+    {
+        "rank": 55,
+        "candidate_id": "CAND_0071821",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.966175,
+        "score_breakdown": {
+            "semantic": 0.64401,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.654545,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #55 | Unknown () scored a final semantic fit rating of 0.9662. "
+    },
+    {
+        "rank": 56,
+        "candidate_id": "CAND_0099020",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.965567,
+        "score_breakdown": {
+            "semantic": 0.701235,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.558442,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #56 | Unknown () scored a final semantic fit rating of 0.9656. "
+    },
+    {
+        "rank": 57,
+        "candidate_id": "CAND_0097576",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.964958,
+        "score_breakdown": {
+            "semantic": 0.419076,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.950649,
+            "market": 0.0,
+            "engagement": 0.226987,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #57 | Unknown () scored a final semantic fit rating of 0.9650. "
+    },
+    {
+        "rank": 58,
+        "candidate_id": "CAND_0031631",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.964349,
+        "score_breakdown": {
+            "semantic": 0.623554,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.563636,
+            "market": 0.0,
+            "engagement": 0.338912,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #58 | Unknown () scored a final semantic fit rating of 0.9643. "
+    },
+    {
+        "rank": 59,
+        "candidate_id": "CAND_0045291",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.963739,
+        "score_breakdown": {
+            "semantic": 0.767643,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.436364,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #59 | Unknown () scored a final semantic fit rating of 0.9637. "
+    },
+    {
+        "rank": 60,
+        "candidate_id": "CAND_0057159",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.963127,
+        "score_breakdown": {
+            "semantic": 0.687853,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.568831,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #60 | Unknown () scored a final semantic fit rating of 0.9631. "
+    },
+    {
+        "rank": 61,
+        "candidate_id": "CAND_0094550",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.962516,
+        "score_breakdown": {
+            "semantic": 0.766383,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.348052,
+            "market": 0.0,
+            "engagement": 0.263598,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #61 | Unknown () scored a final semantic fit rating of 0.9625. "
+    },
+    {
+        "rank": 62,
+        "candidate_id": "CAND_0002876",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.961903,
+        "score_breakdown": {
+            "semantic": 0.342988,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.919481,
+            "market": 0.0,
+            "engagement": 0.662134,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #62 | Unknown () scored a final semantic fit rating of 0.9619. "
+    },
+    {
+        "rank": 63,
+        "candidate_id": "CAND_0009681",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.96129,
+        "score_breakdown": {
+            "semantic": 0.425197,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.911688,
+            "market": 0.0,
+            "engagement": 0.271967,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #63 | Unknown () scored a final semantic fit rating of 0.9613. "
+    },
+    {
+        "rank": 64,
+        "candidate_id": "CAND_0086475",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.960675,
+        "score_breakdown": {
+            "semantic": 0.50994,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.768831,
+            "market": 0.0,
+            "engagement": 0.26569,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #64 | Unknown () scored a final semantic fit rating of 0.9607. "
+    },
+    {
+        "rank": 65,
+        "candidate_id": "CAND_0058713",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.96006,
+        "score_breakdown": {
+            "semantic": 0.52409,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.748052,
+            "market": 0.0,
+            "engagement": 0.247908,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #65 | Unknown () scored a final semantic fit rating of 0.9601. "
+    },
+    {
+        "rank": 66,
+        "candidate_id": "CAND_0064445",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.959444,
+        "score_breakdown": {
+            "semantic": 0.520776,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.774026,
+            "market": 0.0,
+            "engagement": 0.1841,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #66 | Unknown () scored a final semantic fit rating of 0.9594. "
+    },
+    {
+        "rank": 67,
+        "candidate_id": "CAND_0074276",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.958827,
+        "score_breakdown": {
+            "semantic": 0.562896,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.693506,
+            "market": 0.0,
+            "engagement": 0.198745,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #67 | Unknown () scored a final semantic fit rating of 0.9588. "
+    },
+    {
+        "rank": 68,
+        "candidate_id": "CAND_0069760",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.958208,
+        "score_breakdown": {
+            "semantic": 0.601908,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.649351,
+            "market": 0.0,
+            "engagement": 0.122385,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #68 | Unknown () scored a final semantic fit rating of 0.9582. "
+    },
+    {
+        "rank": 69,
+        "candidate_id": "CAND_0076012",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.957589,
+        "score_breakdown": {
+            "semantic": 0.660134,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.412987,
+            "market": 0.0,
+            "engagement": 0.528243,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #69 | Unknown () scored a final semantic fit rating of 0.9576. "
+    },
+    {
+        "rank": 70,
+        "candidate_id": "CAND_0076306",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.956969,
+        "score_breakdown": {
+            "semantic": 0.533288,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.662338,
+            "market": 0.0,
+            "engagement": 0.404812,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #70 | Unknown () scored a final semantic fit rating of 0.9570. "
+    },
+    {
+        "rank": 71,
+        "candidate_id": "CAND_0014827",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.956348,
+        "score_breakdown": {
+            "semantic": 0.45917,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.87013,
+            "market": 0.0,
+            "engagement": 0.151674,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #71 | Unknown () scored a final semantic fit rating of 0.9563. "
+    },
+    {
+        "rank": 72,
+        "candidate_id": "CAND_0051379",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.955725,
+        "score_breakdown": {
+            "semantic": 0.625532,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.641558,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #72 | Unknown () scored a final semantic fit rating of 0.9557. "
+    },
+    {
+        "rank": 73,
+        "candidate_id": "CAND_0040099",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.955102,
+        "score_breakdown": {
+            "semantic": 0.536316,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.78961,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #73 | Unknown () scored a final semantic fit rating of 0.9551. "
+    },
+    {
+        "rank": 74,
+        "candidate_id": "CAND_0089657",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.954477,
+        "score_breakdown": {
+            "semantic": 0.712013,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.496104,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #74 | Unknown () scored a final semantic fit rating of 0.9545. "
+    },
+    {
+        "rank": 75,
+        "candidate_id": "CAND_0069202",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.953852,
+        "score_breakdown": {
+            "semantic": 0.359394,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.87013,
+            "market": 0.0,
+            "engagement": 0.625523,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #75 | Unknown () scored a final semantic fit rating of 0.9539. "
+    },
+    {
+        "rank": 76,
+        "candidate_id": "CAND_0059398",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.953225,
+        "score_breakdown": {
+            "semantic": 0.331872,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.919481,
+            "market": 0.0,
+            "engagement": 0.615063,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #76 | Unknown () scored a final semantic fit rating of 0.9532. "
+    },
+    {
+        "rank": 77,
+        "candidate_id": "CAND_0001166",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.952596,
+        "score_breakdown": {
+            "semantic": 0.704225,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.332468,
+            "market": 0.0,
+            "engagement": 0.509414,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #77 | Unknown () scored a final semantic fit rating of 0.9526. "
+    },
+    {
+        "rank": 78,
+        "candidate_id": "CAND_0073352",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.951967,
+        "score_breakdown": {
+            "semantic": 0.561846,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.550649,
+            "market": 0.0,
+            "engagement": 0.560669,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #78 | Unknown () scored a final semantic fit rating of 0.9520. "
+    },
+    {
+        "rank": 79,
+        "candidate_id": "CAND_0065704",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.951336,
+        "score_breakdown": {
+            "semantic": 0.530259,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.784416,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #79 | Unknown () scored a final semantic fit rating of 0.9513. "
+    },
+    {
+        "rank": 80,
+        "candidate_id": "CAND_0060303",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.950704,
+        "score_breakdown": {
+            "semantic": 0.38777,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.81039,
+            "market": 0.0,
+            "engagement": 0.620293,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #80 | Unknown () scored a final semantic fit rating of 0.9507. "
+    },
+    {
+        "rank": 81,
+        "candidate_id": "CAND_0034908",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.950071,
+        "score_breakdown": {
+            "semantic": 0.631347,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.381818,
+            "market": 0.0,
+            "engagement": 0.676778,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #81 | Unknown () scored a final semantic fit rating of 0.9501. "
+    },
+    {
+        "rank": 82,
+        "candidate_id": "CAND_0087510",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.949436,
+        "score_breakdown": {
+            "semantic": 0.597413,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.662338,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #82 | Unknown () scored a final semantic fit rating of 0.9494. "
+    },
+    {
+        "rank": 83,
+        "candidate_id": "CAND_0072992",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.948801,
+        "score_breakdown": {
+            "semantic": 0.486759,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.587013,
+            "market": 0.0,
+            "engagement": 0.771967,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #83 | Unknown () scored a final semantic fit rating of 0.9488. "
+    },
+    {
+        "rank": 84,
+        "candidate_id": "CAND_0007392",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.948163,
+        "score_breakdown": {
+            "semantic": 0.490921,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.784416,
+            "market": 0.0,
+            "engagement": 0.155858,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #84 | Unknown () scored a final semantic fit rating of 0.9482. "
+    },
+    {
+        "rank": 85,
+        "candidate_id": "CAND_0091188",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.947524,
+        "score_breakdown": {
+            "semantic": 0.642583,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.579221,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #85 | Unknown () scored a final semantic fit rating of 0.9475. "
+    },
+    {
+        "rank": 86,
+        "candidate_id": "CAND_0035950",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.946884,
+        "score_breakdown": {
+            "semantic": 0.401507,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.745455,
+            "market": 0.0,
+            "engagement": 0.703975,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #86 | Unknown () scored a final semantic fit rating of 0.9469. "
+    },
+    {
+        "rank": 87,
+        "candidate_id": "CAND_0058281",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.946243,
+        "score_breakdown": {
+            "semantic": 0.398792,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.750649,
+            "market": 0.0,
+            "engagement": 0.685146,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #87 | Unknown () scored a final semantic fit rating of 0.9462. "
+    },
+    {
+        "rank": 88,
+        "candidate_id": "CAND_0001890",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.9456,
+        "score_breakdown": {
+            "semantic": 0.330521,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.901299,
+            "market": 0.0,
+            "engagement": 0.57113,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #88 | Unknown () scored a final semantic fit rating of 0.9456. "
+    },
+    {
+        "rank": 89,
+        "candidate_id": "CAND_0008137",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.944955,
+        "score_breakdown": {
+            "semantic": 0.52247,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.657143,
+            "market": 0.0,
+            "engagement": 0.334728,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #89 | Unknown () scored a final semantic fit rating of 0.9450. "
+    },
+    {
+        "rank": 90,
+        "candidate_id": "CAND_0082026",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.944309,
+        "score_breakdown": {
+            "semantic": 0.465237,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.701299,
+            "market": 0.0,
+            "engagement": 0.478033,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #90 | Unknown () scored a final semantic fit rating of 0.9443. "
+    },
+    {
+        "rank": 91,
+        "candidate_id": "CAND_0037671",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.943662,
+        "score_breakdown": {
+            "semantic": 0.478031,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.838961,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #91 | Unknown () scored a final semantic fit rating of 0.9437. "
+    },
+    {
+        "rank": 92,
+        "candidate_id": "CAND_0083852",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.943013,
+        "score_breakdown": {
+            "semantic": 0.322382,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.846753,
+            "market": 0.0,
+            "engagement": 0.751046,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #92 | Unknown () scored a final semantic fit rating of 0.9430. "
+    },
+    {
+        "rank": 93,
+        "candidate_id": "CAND_0003025",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.942362,
+        "score_breakdown": {
+            "semantic": 0.61557,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.607792,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #93 | Unknown () scored a final semantic fit rating of 0.9424. "
+    },
+    {
+        "rank": 94,
+        "candidate_id": "CAND_0072344",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.94171,
+        "score_breakdown": {
+            "semantic": 0.616005,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.449351,
+            "market": 0.0,
+            "engagement": 0.471757,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #94 | Unknown () scored a final semantic fit rating of 0.9417. "
+    },
+    {
+        "rank": 95,
+        "candidate_id": "CAND_0064664",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.941056,
+        "score_breakdown": {
+            "semantic": 0.422738,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.927273,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #95 | Unknown () scored a final semantic fit rating of 0.9411. "
+    },
+    {
+        "rank": 96,
+        "candidate_id": "CAND_0011639",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.9404,
+        "score_breakdown": {
+            "semantic": 0.510716,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.779221,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #96 | Unknown () scored a final semantic fit rating of 0.9404. "
+    },
+    {
+        "rank": 97,
+        "candidate_id": "CAND_0086272",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.939743,
+        "score_breakdown": {
+            "semantic": 0.515408,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.709091,
+            "market": 0.0,
+            "engagement": 0.182008,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #97 | Unknown () scored a final semantic fit rating of 0.9397. "
+    },
+    {
+        "rank": 98,
+        "candidate_id": "CAND_0077845",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.939084,
+        "score_breakdown": {
+            "semantic": 0.28605,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.890909,
+            "market": 0.0,
+            "engagement": 0.778243,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #98 | Unknown () scored a final semantic fit rating of 0.9391. "
+    },
+    {
+        "rank": 99,
+        "candidate_id": "CAND_0027956",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.938424,
+        "score_breakdown": {
+            "semantic": 0.476629,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.831169,
+            "market": 0.0,
+            "engagement": 0.0,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #99 | Unknown () scored a final semantic fit rating of 0.9384. "
+    },
+    {
+        "rank": 100,
+        "candidate_id": "CAND_0052888",
+        "name": "Unknown",
+        "headline": "",
+        "current_title": "",
+        "location": "",
+        "final_score": 0.937762,
+        "score_breakdown": {
+            "semantic": 0.492982,
+            "skill": 0.0,
+            "career": 0.0,
+            "recruitability": 0.698701,
+            "market": 0.0,
+            "engagement": 0.313808,
+            "salary": 0.0,
+            "location": 0.0,
+            "fraud_flags": {
+                "honeypot": false,
+                "timeline": false,
+                "skill": false,
+                "experience": false
+            }
+        },
+        "fraud_flags": {
+            "honeypot": false,
+            "timeline": false,
+            "skill": false,
+            "experience": false
+        },
+        "reasoning": "Rank #100 | Unknown () scored a final semantic fit rating of 0.9378. "
+    }
+]
